@@ -191,6 +191,10 @@ canvas{cursor:default}
 .k2 button{text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
 .k2 b{display:block;font:800 26px/1.05 var(--sans);letter-spacing:-.03em;color:var(--acc)}.k2 small{display:block;font-size:12px;font-weight:700;color:var(--mu);margin-bottom:4px}.k2 span{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-top:4px;line-height:1.4}
 @media(max-width:1099px){.cgrid{grid-template-columns:1fr}}
+.mxg button{font:inherit;border:0;cursor:pointer;transition:transform .12s var(--ease),box-shadow .15s}
+.mxg button.mxh,.mxg button.mxr{background:none;padding:0;color:inherit}.mxg button.mxh{text-align:center;color:var(--mu);font-size:11.5px;font-weight:700;line-height:1.15;align-self:end;padding-bottom:4px}.mxg button.mxr{text-align:left;font-size:12.5px;font-weight:700;line-height:1.2;display:flex;align-items:center}
+@media(hover:hover){.mxg button.mxc:not(:disabled):hover{transform:scale(1.06);box-shadow:0 6px 14px -6px rgba(90,15,30,.6)}.mxg button.mxh:hover,.mxg button.mxr:hover{color:var(--acc);text-decoration:underline}}
+.mxg button.mxc:disabled{cursor:default}
 /* Lista de claves */
 .brief{display:flex;flex-direction:column;gap:8px}
 .ins-c{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
@@ -562,7 +566,7 @@ a.pcard,div.pcard{display:flex;align-items:stretch;gap:9px;break-inside:avoid;bo
   <div class="card" style="grid-column:1/13;height:460px"><div class="ch"><div><h3>Medios con más menciones</h3><p>Cada barra se divide por criterio: verde positivas, amarillo neutras, rojo negativas</p></div></div><div class="cv"><canvas id="g-med"></canvas></div></div>
   <div class="card" style="grid-column:1/8;grid-row:span 2"><div class="ch"><div><h3>Volumen y trato por medio</h3><p>Cada círculo es un medio (3 o más notas). Más a la derecha = más notas; más arriba = mayor proporción de positivas; círculo más grande = más ahorro publicitario. Las líneas punteadas marcan el promedio y dividen el gráfico en cuatro zonas.</p></div></div><div class="cv"><canvas id="x-bub"></canvas></div></div>
   <div class="card" style="grid-column:8/13;grid-row:span 2"><div class="ch"><div><h3>Criterio por medio</h3><p>Del medio más favorable (arriba) al menos favorable</p></div></div><div class="cv"><canvas id="x-med100"></canvas></div></div>
-  <div class="card" style="grid-column:1/8;height:430px"><div class="ch"><div><h3>Qué ejes cubre cada medio</h3><p>Número de notas. Más oscuro = más notas.</p></div></div><div class="ctab" style="align-self:flex-start;margin-bottom:10px"><button class="on" data-p="m1">Por medio</button><button data-p="m2">Por tipo de medio</button></div><div class="pane on" data-pane="m1"><div id="x-m2" class="mxw"></div></div><div class="pane" data-pane="m2"><div id="x-m1" class="mxw"></div></div></div>
+  <div class="card" style="grid-column:1/8;height:430px"><div class="ch"><div><h3>Qué ejes cubre cada medio</h3><p>Número de notas. Más oscuro = más notas. Haga clic en un número, en un eje o en un medio para ver esas notas.</p></div></div><div class="ctab" style="align-self:flex-start;margin-bottom:10px"><button class="on" data-p="m1">Por medio</button><button data-p="m2">Por tipo de medio</button></div><div class="pane on" data-pane="m1"><div id="x-m2" class="mxw"></div></div><div class="pane" data-pane="m2"><div id="x-m1" class="mxw"></div></div></div>
   <div class="card" style="grid-column:8/13;height:430px"><div class="ch"><div><h3>Origen de las notas</h3><p>Cómo llegó cada nota a los medios, según la ficha</p></div></div><div class="cv"><canvas id="c-ori"></canvas></div></div>
   <div class="card" style="grid-column:1/13;height:auto"><div class="ch"><div><h3>¿Quiénes concentran la cobertura?</h3><p>Responde dos preguntas: ¿la cobertura depende de pocos medios o está repartida? y ¿cuánto pesan los medios del Estado frente a los privados? Haga clic en cualquier fila o barra para ver esas notas.</p></div></div><div id="conc"></div></div>
  </div></section>
@@ -1396,6 +1400,17 @@ options:{...O,layout:{padding:{top:16,right:40,bottom:4,left:4}},plugins:{legend
 scales:{x:{suggestedMin:Math.max(0,Math.floor(Math.min(...xs)-xr*.15)),suggestedMax:Math.ceil(Math.max(...xs)+xr*.15),border:{display:true,color:GRID},grid:{color:GRID,lineWidth:1},title:{display:true,text:'Número de notas  →',color:C.ink2,font:{size:12,weight:'700'}},ticks:{precision:0,color:C.ink2,font:{size:11}}},
 y:{suggestedMin:Math.max(0,Math.floor(Math.min(...ys)-yr*.25)),suggestedMax:Math.min(100,Math.ceil(Math.max(...ys)+yr*.25)),border:{display:true,color:GRID},grid:{color:GRID,lineWidth:1},title:{display:true,text:'% de notas positivas  →',color:C.ink2,font:{size:12,weight:'700'}},ticks:{callback:v=>v+'%',color:C.ink2,font:{size:11},maxTicksLimit:7}}}}});
 DRILL['x-bub']=i=>bm[i]&&{t:'Medio: '+bm[i].k,f:r=>r.medio===bm[i].k}}
+
+/* Cuadros de calor (eje × medio / tipo) con clic */
+const MXS={};
+function matrix(id,A,rf,cf,rn,cn){const el=$('#'+id);if(!el)return;const rs=grp(A,rf,rn).map(x=>x[0]),cs=grp(A,cf,cn).map(x=>x[0]);if(!rs.length||!cs.length){el.innerHTML='<p class="mu">Todavía no hay datos suficientes para este cruce.</p>';return}
+MXS[id]={rf,cf,rs,cs};const g=rs.map(r=>cs.map(c=>A.filter(x=>rf(x)===r&&cf(x)===c).length)),mx=Math.max(1,...g.flat());
+el.innerHTML='<div class="mxg" style="grid-template-columns:minmax(110px,1.3fr) repeat('+cs.length+',minmax(56px,1fr))"><div></div>'+cs.map((c,j)=>'<button class="mxh" data-j="'+j+'" title="Ver todas las notas de '+esc(c)+'">'+esc(c.length>13?c.slice(0,12)+'…':c)+'</button>').join('')+
+rs.map((r,i)=>'<button class="mxr" data-i="'+i+'" title="Ver todas las notas de '+esc(r)+'">'+esc(r)+'</button>'+g[i].map((v,j)=>'<button class="mxc" data-i="'+i+'" data-j="'+j+'"'+(v?'':' disabled')+' style="background:'+(v?heat(v,mx):'var(--h0)')+';color:'+(v&&(mx>1?Math.sqrt((v-1)/(mx-1)):1)>.5?'var(--hfg)':'var(--hlo)')+'" title="'+esc(r)+' × '+esc(cs[j])+': '+v+' notas. Clic para verlas">'+(v||'–')+'</button>').join('')).join('')+'</div>'}
+document.addEventListener('click',e=>{const b=e.target.closest('.mxg button');if(!b||b.disabled)return;const box=b.closest('.mxw'),M=box&&MXS[box.id];if(!M)return;const A=MD(),i=b.dataset.i,j=b.dataset.j;
+if(i!=null&&j!=null){const r=M.rs[i],c=M.cs[j];openDrill(r+' · '+c,A.filter(x=>M.rf(x)===r&&M.cf(x)===c))}
+else if(i!=null){const r=M.rs[i];openDrill('Eje: '+r,A.filter(x=>M.rf(x)===r))}
+else{const c=M.cs[j];openDrill(c,A.filter(x=>M.cf(x)===c))}});
 
 let HMM='n',HMA=[];
 function heatmap(A){HMA=A;const FJ=[['Madrugada','0–6 h',0,6],['Mañana','6–12 h',6,12],['Tarde','12–18 h',12,18],['Noche','18–24 h',18,24]],DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
