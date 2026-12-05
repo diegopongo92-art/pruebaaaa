@@ -1241,8 +1241,8 @@ DRILL['x-bub']=i=>{const k=CH['x-bub'].data.datasets[0].data[i].k;return{t:'Medi
 
 /* ===== Versión didáctica ===== */
 const fmtN=v=>v>=1e6?(v/1e6).toFixed(1).replace('.',',')+' M':v>=1e4?Math.round(v/1e3)+' mil':Math.round(v).toLocaleString('es-PE');
-const OFI=['ANDINA','TV PERU','TVPERU','RADIO NACIONAL','EL PERUANO','IRTP','CANAL DEL CONGRESO','GOB.PE','PRESIDENCIA'];
-const isOfi=r=>{const m=norm(r.medio),c=m.replace(/[^A-Z]/g,'');return OFI.some(k=>m.includes(k))||/TVE?PERU/.test(c)},isOpi=r=>/OPINI|ANALISIS|EDITORIAL|COLUMN/.test(norm((r.sec||'')+' '+(r.tipo||'')+' '+(r.prog||'')));
+const OFI=['ANDINA','RADIO NACIONAL','EL PERUANO','IRTP','CANAL DEL CONGRESO','GOB.PE','PRESIDENCIA'];
+const isOfi=r=>{const m=norm(r.medio),c=m.replace(/[^A-Z]/g,'');return OFI.some(k=>m.includes(k))||/^TVE?PERU/.test(c)},isOpi=r=>/OPINI|ANALISIS/.test(norm(r.ori))||/^(OPINION|EDITORIAL)$/.test(norm(r.sec));
 const LIMA='LIMA METROPOLITANA Y CALLAO';
 function cols(id,labels,vals,preds,names){const el=$('#'+id);if(!el)return;DRILL[id]=i=>({t:names[i],f:preds[i]});const mx=Math.max(...vals),t=Math.max(1,vals.reduce((a,b)=>a+b,0));emptyC(id,mx>0?1:0);fitH(id,280);
 mk(id,{type:'bar',data:{labels,datasets:[{data:vals,backgroundColor:vals.map(v=>v===mx&&v>0?C.acc:C.bar2),hoverBackgroundColor:vals.map(v=>v===mx&&v>0?C.acc:C.bar),borderRadius:999,borderSkipped:false,maxBarThickness:54,barPercentage:.7,datalabels:{display:true,anchor:'end',align:'end',offset:4,clip:false,color:C.ink,font:{family:MONO,weight:'800',size:12},formatter:v=>v?v+' · '+Math.round(v/t*100)+'%':''}}]},options:{...O,layout:{padding:{top:26}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.parsed.y+' notas ('+Math.round(c.parsed.y/t*100)+'%)'}}},scales:{y:{display:false,beginAtZero:true,grace:'12%'},x:{grid:{display:false},border:{display:false},ticks:{color:C.ink2,font:{size:12,weight:'700'}}}}}})}
@@ -1261,7 +1261,7 @@ const tri=(l,s,f)=>({l,f:f||(()=>false),n:s.length,P:s.filter(r=>r.t==='Positiva
 function segmentos(A){const FS=[['Todas las notas',r=>true],['Sin medios del Estado',r=>!isOfi(r)],['Solo medios del Estado',isOfi],['Opinión y análisis',isOpi],['Lima Metropolitana y Callao',r=>r.regs.includes(LIMA)],['Regiones',r=>r.regs.some(x=>x!==LIMA&&REG.includes(x))]],G=FS.map(([l,f])=>[l,A.filter(f),f]);
 const rows=G.map(([l,s,f])=>tri(l,s,f)).filter(o=>o.n>0),miss=G.filter(g=>!g[1].length).map(g=>g[0].toLowerCase());
 stackH('x-seg',rows,{pct:true,bold0:true,th:20});
-$('#seg-n').innerHTML='Medios del Estado: Andina, TV Perú, TV Perú Noticias, Radio Nacional y El Peruano. "Opinión y análisis" toma las notas cuya sección, tipo o programa dice opinión, análisis, editorial o columna.'+(miss.length?' Sin notas en el período: '+esc(miss.join(', '))+'.':'')}
+$('#seg-n').innerHTML='Medios del Estado: Andina, TV Perú, TV Perú Noticias, Radio Nacional y El Peruano. "Opinión y análisis" son las notas con origen "Opinión y/o análisis" en la ficha (de cualquier tipo de medio), más las de la sección Opinión o Editorial de los impresos.'+(miss.length?' Sin notas en el período: '+esc(miss.join(', '))+'.':'')}
 function alcance(A){const k=['Positiva','Neutra','Negativa'],v=k.map(t=>A.filter(r=>r.t===t).reduce((s,r)=>s+(r.aud||0),0)),tot=v.reduce((a,b)=>a+b,0);
 const lb={Positiva:'Positivas',Neutra:'Neutras',Negativa:'Negativas'};
 if(!tot){emptyC('x-alc',0,'Las notas no tienen audiencia registrada');mk('x-alc',{type:'bar',data:{labels:[],datasets:[]},options:O});$('#alc-n').textContent='Registre la audiencia en la ficha para ver este dato.';return}
