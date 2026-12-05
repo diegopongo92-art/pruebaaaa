@@ -152,6 +152,19 @@ select:focus,input:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(
 .drf{display:flex;gap:8px;padding:12px 20px 18px;border-top:1px solid var(--line)}.drf .btn{flex:1}
 .selchip{display:inline-flex;align-items:center;gap:6px;background:var(--rx);color:var(--acc2);border-radius:999px;padding:4px 6px 4px 10px;font-weight:700}.selchip button{border:0;background:var(--acc);color:#fff;border-radius:999px;width:20px;height:20px;font-size:11px;line-height:20px;padding:0}
 canvas{cursor:default}
+.cc4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.cc4>button{text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0;transition:transform .15s var(--ease),box-shadow .15s}
+@media(hover:hover){.cc4>button:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(90,15,30,.5)}}
+.cc4 small{font-size:12px;font-weight:700;color:var(--mu)}
+.cc4 b{font:800 34px/1 var(--sans);letter-spacing:-.04em}.cc4 b em{font-style:normal;font-size:15px;font-weight:700;color:var(--mu);letter-spacing:-.01em;margin-left:4px}
+.cc4 span{font-size:12.5px;font-weight:600;color:var(--ink2);line-height:1.4}
+.cc4 .st1 b{color:var(--acc)}
+.share{display:flex;height:46px;border-radius:14px;overflow:hidden;gap:2px}
+.share>button{border:0;min-width:0;padding:0 8px;color:#fff;font:700 11.5px/1.15 var(--sans);text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;overflow:hidden;white-space:nowrap;transition:filter .15s}
+.share>button span{overflow:hidden;text-overflow:ellipsis}.share>button em{font-style:normal;font-weight:800;font-size:12px}
+@media(hover:hover){.share>button:hover{filter:brightness(1.15)}}
+.shl{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--mu);margin:6px 2px 0}
+@media(max-width:900px){.cc4{grid-template-columns:1fr 1fr}}
 /* Lista de claves */
 .brief{display:flex;flex-direction:column;gap:8px}
 .ins-c{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
@@ -523,10 +536,9 @@ a.pcard,div.pcard{display:flex;align-items:stretch;gap:9px;break-inside:avoid;bo
   <div class="card" style="grid-column:1/13;height:460px"><div class="ch"><div><h3>Medios con más menciones</h3><p>Cada barra se divide por criterio: verde positivas, amarillo neutras, rojo negativas</p></div></div><div class="cv"><canvas id="g-med"></canvas></div></div>
   <div class="card" style="grid-column:1/8;grid-row:span 2"><div class="ch"><div><h3>Volumen y trato por medio</h3><p>Cada círculo es un medio (3 o más notas). Más a la derecha = más notas. Más arriba = mayor proporción de notas positivas. Círculo más grande = más ahorro publicitario.</p></div></div><div class="cv"><canvas id="x-bub"></canvas></div></div>
   <div class="card" style="grid-column:8/13;grid-row:span 2"><div class="ch"><div><h3>Criterio por medio</h3><p>Del medio más favorable (arriba) al menos favorable</p></div></div><div class="cv"><canvas id="x-med100"></canvas></div></div>
-  <div class="card" style="grid-column:1/7"><div class="ch"><div><h3>Programas con más menciones</h3><p>Según el programa registrado en cada nota</p></div></div><div class="cv"><canvas id="x-prog"></canvas></div></div>
-  <div class="card" style="grid-column:7/13"><div class="ch"><div><h3>Origen de las notas</h3><p>Cómo llegó cada nota a los medios, según la ficha</p></div></div><div class="cv"><canvas id="c-ori"></canvas></div></div>
-  <div class="card" style="grid-column:1/8"><div class="ch"><div><h3>Qué ejes cubre cada medio</h3><p>Número de notas. Más oscuro = más notas.</p></div></div><div class="ctab" style="align-self:flex-start;margin-bottom:10px"><button class="on" data-p="m1">Por medio</button><button data-p="m2">Por tipo de medio</button></div><div class="pane on" data-pane="m1"><div id="x-m2" class="mxw"></div></div><div class="pane" data-pane="m2"><div id="x-m1" class="mxw"></div></div></div>
-  <div class="card" style="grid-column:8/13"><div class="ch"><div><h3>¿Cuántos medios concentran la cobertura?</h3><p id="par-n"></p></div></div><div class="cv"><canvas id="x-par"></canvas></div></div>
+  <div class="card" style="grid-column:1/8;height:430px"><div class="ch"><div><h3>Qué ejes cubre cada medio</h3><p>Número de notas. Más oscuro = más notas.</p></div></div><div class="ctab" style="align-self:flex-start;margin-bottom:10px"><button class="on" data-p="m1">Por medio</button><button data-p="m2">Por tipo de medio</button></div><div class="pane on" data-pane="m1"><div id="x-m2" class="mxw"></div></div><div class="pane" data-pane="m2"><div id="x-m1" class="mxw"></div></div></div>
+  <div class="card" style="grid-column:8/13;height:430px"><div class="ch"><div><h3>Origen de las notas</h3><p>Cómo llegó cada nota a los medios, según la ficha</p></div></div><div class="cv"><canvas id="c-ori"></canvas></div></div>
+  <div class="card" style="grid-column:1/13;height:auto;min-height:340px"><div class="ch"><div><h3>¿Quiénes concentran la cobertura?</h3><p>Cuántos medios reúnen la mayor parte de las notas, y qué parte sale en medios del Estado. Haga clic en un dato o en un tramo de la barra para ver esas notas.</p></div></div><div id="conc"></div></div>
  </div></section>
 
 <section class="view" id="v-mapa"><div class="g">
@@ -1183,7 +1195,7 @@ mk(id,{type:'bar',data:{labels,datasets:[{...bs,data:e.map(x=>x[1]),backgroundCo
 options:{...O,indexAxis:'y',layout:{padding:{right:pad}},plugins:{legend:{display:false},tooltip:{filter:i=>i.datasetIndex===0,callbacks:{title:i=>e[i[0].dataIndex][0],label:c=>' '+fmt(c.parsed.x)}}},scales:{x:{display:false,beginAtZero:true,max:mx},y:{...yAx(),ticks:{autoSkip:false,color:C.ink2,font:{size:11.5,weight:'600'}}}}}})}
 function pct100(id,A,fn,n,minN){const el=$('#'+id);if(!el)return;const fit=FIT();if(fit)n=Math.min(n,Math.max(3,Math.floor(roomH(el)/27)));
 const L=grp(A,fn,n).map(([l])=>{const s=A.filter(r=>fn(r)===l),c=k=>s.filter(r=>r.t===k).length;return{l,n:s.length,P:c('Positiva'),N:c('Neutra'),X:c('Negativa')}}).filter(o=>o.n>=(minN||1)).sort((a,b)=>(b.P-b.X)/b.n-(a.P-a.X)/a.n||b.n-a.n);
-emptyC(id,L.length);DRILL[id]=(i,ds)=>{const o=L[i],t=TK[ds];return o&&{t:o.l+' · '+t+'s',f:r=>fn(r)===o.l&&r.t===t}};const W=fit?Math.max(12,Math.floor(roomW(el)/17)):WW(),labels=L.map(o=>lab(o.l+' ('+o.n+')',W)),Q={Positiva:'P',Neutra:'N',Negativa:'X'};
+emptyC(id,L.length);DRILL[id]=i=>{const o=L[i];return o&&{t:o.l,f:r=>fn(r)===o.l}};const W=fit?Math.max(12,Math.floor(roomW(el)/17)):WW(),labels=L.map(o=>lab(o.l+' ('+o.n+')',W)),Q={Positiva:'P',Neutra:'N',Negativa:'X'};
 if(fit)el.parentNode.style.height='';else{rowsH(id,labels,26);el.parentNode.style.height=(parseInt(el.parentNode.style.height)+30)+'px'}
 mk(id,{type:'bar',data:{labels,datasets:Object.keys(Q).map((k,i)=>({label:k,data:L.map(o=>o[Q[k]]/o.n*100),backgroundColor:T[k],borderWidth:0,maxBarThickness:14,barPercentage:.75,borderRadius:i===0?{topLeft:99,bottomLeft:99}:i===2?{topRight:99,bottomRight:99}:0,borderSkipped:false}))},options:{...O,indexAxis:'y',plugins:{legend:{display:!fit,position:'top',align:'start'},datalabels:DL({color:'#fff',anchor:'center',align:'center',offset:0,display:c=>c.dataset.data[c.dataIndex]>0&&segOK(c,Math.round(c.dataset.data[c.dataIndex])+'%'),formatter:v=>Math.round(v)+'%',font:{family:MONO,weight:'800',size:10.5}}),tooltip:{callbacks:{title:i=>L[i[0].dataIndex].l,label:c=>{const o=L[c.dataIndex],q=Q[c.dataset.label];return' '+c.dataset.label+': '+o[q]+' de '+o.n+' ('+Math.round(o[q]/o.n*100)+'%)'}}}},scales:{x:{stacked:true,max:100,display:false},y:{stacked:true,grid:{display:false},border:{display:false},ticks:{autoSkip:false,color:C.ink2,font:{size:11.5,weight:'600'}}}}}})}
 function net(id,A,fn,nmax){const el=$('#'+id);if(!el)return;const fit=FIT();if(fit)nmax=Math.min(nmax,Math.max(3,Math.floor(roomH(el,80)/24)));
@@ -1224,8 +1236,8 @@ function evol(A){const d=days(A);emptyC('x-evol',d.length);
 mk('x-evol',{type:'bar',data:{labels:d.map(dl),datasets:Object.keys(T).map((k,i)=>({label:k,data:d.map(t=>{const q=A.filter(r=>r.ts===t);return q.length?q.filter(r=>r.t===k).length/q.length*100:0}),backgroundColor:T[k],borderWidth:0,maxBarThickness:34,barPercentage:.78,categoryPercentage:.9,borderRadius:i===2?{topLeft:8,topRight:8}:i===0?{bottomLeft:8,bottomRight:8}:0,borderSkipped:false}))},options:{...O,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',align:'end',labels:{font:{size:11}}},datalabels:DL({color:'#fff',anchor:'center',align:'center',offset:0,display:c=>c.dataset.data[c.dataIndex]>0&&segOK(c,Math.round(c.dataset.data[c.dataIndex])+'%'),formatter:v=>Math.round(v)+'%',font:{family:MONO,weight:'800',size:10.5}}),tooltip:{callbacks:{label:c=>{const q=A.filter(r=>r.ts===d[c.dataIndex]);return' '+c.dataset.label+': '+q.filter(r=>r.t===c.dataset.label).length+' de '+q.length+' ('+Math.round(c.parsed.y)+'%)'}}}},scales:{x:{stacked:true,grid:{display:false},border:{display:false},ticks:{font:{size:10.5},maxRotation:0}},y:{stacked:true,max:100,border:{display:false},grid:{color:C.line},ticks:{callback:v=>v+'%',stepSize:50,font:{size:10.5}}}}}})}
 
 /* Medios */
-function vMedios(A){bubble(A);pct100('x-med100',A,r=>r.medio,14);pct100('x-tier',A,r=>r.tier,6);bars('c-ori',grp(A,r=>r.ori,8));matrix('x-m2',A,r=>r.eje,r=>r.medio,8,6);matrix('x-m1',A,r=>r.eje,r=>r.tipo,8,5);pareto(A);drB('c-ori','Origen',r=>r.ori);drB('x-prog','Programa',r=>r.prog);
-DRILL['x-bub']=i=>{const k=CH['x-bub'].data.datasets[0].data[i].k;return{t:'Medio: '+k,f:r=>r.medio===k}};const pm=grp(A,r=>r.medio,15);DRILL['x-par']=i=>pm[i]&&{t:'Medio: '+pm[i][0],f:r=>r.medio===pm[i][0]}}
+function vMedios(A){bubble(A);pct100('x-med100',A,r=>r.medio,14);pct100('x-tier',A,r=>r.tier,6);bars('c-ori',grp(A,r=>r.ori,8));matrix('x-m2',A,r=>r.eje,r=>r.medio,8,6);matrix('x-m1',A,r=>r.eje,r=>r.tipo,8,5);conc(A);drB('c-ori','Origen',r=>r.ori);
+DRILL['x-bub']=i=>{const k=CH['x-bub'].data.datasets[0].data[i].k;return{t:'Medio: '+k,f:r=>r.medio===k}};}
 
 /* ===== Versión didáctica ===== */
 const fmtN=v=>v>=1e6?(v/1e6).toFixed(1).replace('.',',')+' M':v>=1e4?Math.round(v/1e3)+' mil':Math.round(v).toLocaleString('es-PE');
@@ -1240,7 +1252,7 @@ cols('x-hora',FJ.map(f=>[f[0],f[1]]),v,FJ.map(f=>r=>r.hora>=0&&r.hora/60>=f[2]&&
 function dias(A){const SD=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'],v=[1,2,3,4,5,6,0].map(g=>A.filter(r=>r.ts&&new Date(r.ts).getDay()===g).length),t=v.reduce((a,b)=>a+b,0),i=v.indexOf(Math.max(...v));
 $('#d-n').innerHTML=t?'El día con más notas es el <b>'+SD[i].toLowerCase()+'</b> ('+Math.round(v[i]/t*100)+'% del total).':'';
 cols('x-sem',SD.map(d=>d.slice(0,3)),v,[1,2,3,4,5,6,0].map(g=>r=>r.ts&&new Date(r.ts).getDay()===g),SD.map(d=>'Notas del '+d.toLowerCase()))}
-function stackH(id,rows,opt){const el=$('#'+id);if(!el)return;opt=opt||{};const fit=FIT();emptyC(id,rows.length,opt.empty);DRILL[id]=(i,ds)=>{const o=rows[i],t=TK[ds];return o&&{t:o.l+' · '+t+'s',f:r=>o.f(r)&&r.t===t}};const W=fit?Math.max(14,Math.floor(roomW(el)/16)):WW(),labels=rows.map(o=>lab(o.l+(opt.n===false?'':' ('+o.n+')'),W)),Q={Positiva:'P',Neutra:'N',Negativa:'X'},pct=opt.pct;
+function stackH(id,rows,opt){const el=$('#'+id);if(!el)return;opt=opt||{};const fit=FIT();emptyC(id,rows.length,opt.empty);DRILL[id]=i=>{const o=rows[i];return o&&{t:o.l,f:o.f}};const W=fit?Math.max(14,Math.floor(roomW(el)/16)):WW(),labels=rows.map(o=>lab(o.l+(opt.n===false?'':' ('+o.n+')'),W)),Q={Positiva:'P',Neutra:'N',Negativa:'X'},pct=opt.pct;
 if(fit)el.parentNode.style.height='';else rowsH(id,labels,26);
 mk(id,{type:'bar',data:{labels,datasets:Object.keys(Q).map((k,i)=>({label:k,data:rows.map(o=>pct?o[Q[k]]/Math.max(1,o.n)*100:o[Q[k]]),backgroundColor:T[k],borderWidth:0,maxBarThickness:opt.th||18,barPercentage:.78,borderRadius:i===0?{topLeft:99,bottomLeft:99}:i===2?{topRight:99,bottomRight:99}:0,borderSkipped:false}))},
 options:{...O,indexAxis:'y',layout:{padding:{right:pct?8:34}},plugins:{legend:{display:true,position:'top',align:'start',labels:{font:{size:11.5,weight:'600'}}},datalabels:DL({color:'#fff',anchor:'center',align:'center',offset:0,display:c=>c.dataset.data[c.dataIndex]>0&&segOK(c,pct?Math.round(c.dataset.data[c.dataIndex])+'%':c.dataset.data[c.dataIndex]),formatter:v=>pct?Math.round(v)+'%':v,font:{family:MONO,weight:'800',size:11}}),tooltip:{callbacks:{title:i=>rows[i[0].dataIndex].l,label:c=>{const o=rows[c.dataIndex],q=Q[c.dataset.label];return' '+c.dataset.label+': '+o[q]+' de '+o.n+' notas ('+Math.round(o[q]/Math.max(1,o.n)*100)+'%)'}}}},
@@ -1267,25 +1279,24 @@ const mxT=Math.max(0,...tl),many=d.length>16;
 mk('c-time',{type:'bar',data:{labels:d.map(dl),datasets:[...tk.map((k,i)=>({label:k,data:d.map(t=>A.filter(r=>r.ts===t&&r.t===k).length),backgroundColor:T[k],borderRadius:i===2?{topLeft:6,topRight:6}:i===0?{bottomLeft:6,bottomRight:6}:0,borderSkipped:false,stack:'a',maxBarThickness:34,barPercentage:.72,categoryPercentage:.9,order:2,datalabels:{display:c=>c.dataset.data[c.dataIndex]>0&&segOK(c,c.dataset.data[c.dataIndex]),color:'#fff',anchor:'center',align:'center',font:{family:MONO,size:10.5,weight:'800'}}})),
 {type:'line',label:'Total del día',data:tl,borderColor:C.ink,backgroundColor:C.card,borderWidth:2,pointRadius:3.5,pointBorderWidth:2,pointHoverRadius:5,tension:.3,order:1,datalabels:{display:c=>!many||c.dataIndex%2===0||tl[c.dataIndex]===mxT,align:'top',anchor:'end',offset:6,clip:false,color:C.ink,backgroundColor:C.card,borderRadius:6,padding:{top:2,bottom:1,left:4,right:4},font:{family:MONO,size:11,weight:'800'}}}]},
 options:{...O,layout:{padding:{top:28,right:8}},interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',align:'end',labels:{font:{size:11.5,weight:'600'}}},tooltip:{filter:i=>i.dataset.type!=='line',callbacks:{footer:i=>'Total del día: '+tl[i[0].dataIndex]}}},scales:{x:{stacked:true,grid:{display:false},border:{display:false},ticks:{font:{size:11},maxRotation:0,autoSkip:true,autoSkipPadding:10}},y:{stacked:true,beginAtZero:true,grace:'14%',border:{display:false},grid:{color:C.line},ticks:{precision:0,font:{size:11},maxTicksLimit:6}}}}});
-DRILL['c-time']=(i,ds)=>({t:'Notas del '+dl(d[i])+' · '+TK[ds]+'s',f:r=>r.ts===d[i]&&r.t===TK[ds]});horas(A);dias(A);
+DRILL['c-time']=i=>({t:'Notas del '+dl(d[i]),f:r=>r.ts===d[i]});horas(A);dias(A);
 const tt=Math.max(1,n);bars('c-tipo',grp(A,r=>r.tipo,8),C.bar,v=>v+' · '+Math.round(v/tt*100)+'%');
 bars('c-etq',grp(A,r=>r.etq,12));note('c-etq',A,r=>r.etq);bars('c-eje',grp(A,r=>r.eje,12));note('c-eje',A,r=>r.eje);drB('c-tipo','Tipo de medio',r=>r.tipo);drB('c-etq','Tema',r=>r.etq);drB('c-eje','Eje',r=>r.eje)}
-function vImagen(A){toneCards(A);segmentos(A);evol(A);{const d=days(A);DRILL['x-evol']=(i,ds)=>({t:'Notas del '+dl(d[i])+' · '+TK[ds]+'s',f:r=>r.ts===d[i]&&r.t===TK[ds]})}
+function vImagen(A){toneCards(A);segmentos(A);evol(A);{const d=days(A);DRILL['x-evol']=i=>({t:'Notas del '+dl(d[i]),f:r=>r.ts===d[i]})}
 pct100('x-eje100',A,r=>r.eje,14);note('x-eje100',A,r=>r.eje);pct100('x-etq100',A,r=>r.etq,14);note('x-etq100',A,r=>r.etq);pct100('x-tipo100',A,r=>r.tipo,6);rankings(A);
 const mn=grp(A,r=>r.medio,60).map(([k,c])=>({l:k,n:c,neu:A.filter(r=>r.medio===k&&r.t==='Neutra').length})).filter(x=>x.n>=5&&x.neu>0).sort((a,b)=>b.neu-a.neu).slice(0,8),mxn=Math.max(1,...mn.map(x=>x.neu));
 $('#r-neu').innerHTML=rankHTML(mn.map(x=>({...x,p:x.neu/mxn})),T.Neutra,r=>r.neu+' <small>de '+r.n+' ('+Math.round(r.neu/r.n*100)+'%)</small>');
 bars('x-pal',palabras(A,true).slice(0,14).map(o=>[o.w,o.n]));bars('x-frase',frases(A,true).slice(0,14));
 bars('x-wpos',palabras(A.filter(r=>r.t==='Positiva'),true).slice(0,14).map(o=>[o.w,o.n]),C.pos);bars('x-wneg',palabras(A.filter(r=>r.t==='Negativa'),true).slice(0,14).map(o=>[o.w,o.n]),C.neg);drW('x-pal');drW('x-frase');drW('x-wpos','Positiva');drW('x-wneg','Negativa')}
 function vMedios(A){medStack(A);bubble(A);{const ch=CH['x-bub'];if(ch){const ds=ch.data.datasets[0].data;if(ds.length){ds.forEach(o=>o.r=4+(o.r-5)*.65);const xs=ds.map(o=>o.x),ys=ds.map(o=>o.y),xr=Math.max(...xs)-Math.min(...xs)||10,yr=Math.max(...ys)-Math.min(...ys)||10,sx=ch.options.scales.x,sy=ch.options.scales.y;sx.beginAtZero=false;sx.grace=0;sx.suggestedMin=Math.max(0,Math.floor(Math.min(...xs)-xr*.18));sx.suggestedMax=Math.ceil(Math.max(...xs)+xr*.18);sy.suggestedMin=Math.max(0,Math.floor(Math.min(...ys)-yr*.25));sy.suggestedMax=Math.min(100,Math.ceil(Math.max(...ys)+yr*.25));sy.afterBuildTicks=undefined;delete sx.min;delete sx.max;delete sy.min;delete sy.max;sy.max=undefined;sy.ticks.maxTicksLimit=6;ch.update()}}}pct100('x-med100',A,r=>r.medio,16);bars('c-ori',grp(A,r=>r.ori,8));
-const pg=grp(A,r=>r.prog,12);bars('x-prog',pg);if(!pg.length)emptyC('x-prog',0,'Las notas no tienen programa registrado');
-matrix('x-m2',A,r=>r.eje,r=>r.medio,8,6);matrix('x-m1',A,r=>r.eje,r=>r.tipo,8,5);pareto(A);drB('c-ori','Origen',r=>r.ori);drB('x-prog','Programa',r=>r.prog);
-DRILL['x-bub']=i=>{const k=CH['x-bub'].data.datasets[0].data[i].k;return{t:'Medio: '+k,f:r=>r.medio===k}};const pm=grp(A,r=>r.medio,15);DRILL['x-par']=i=>pm[i]&&{t:'Medio: '+pm[i][0],f:r=>r.medio===pm[i][0]}}
+matrix('x-m2',A,r=>r.eje,r=>r.medio,8,6);matrix('x-m1',A,r=>r.eje,r=>r.tipo,8,5);conc(A);drB('c-ori','Origen',r=>r.ori);
+DRILL['x-bub']=i=>{const k=CH['x-bub'].data.datasets[0].data[i].k;return{t:'Medio: '+k,f:r=>r.medio===k}};}
 
 /* ===== Clic para ver las notas ===== */
 const DRILL={},BAR_E={},TK=['Positiva','Neutra','Negativa'];
 function mk(id,cfg){const el=$('#'+id);if(!el)return;CH[id]&&CH[id].destroy();cfg.options=cfg.options||{};
-cfg.options.onClick=(ev,els,ch)=>{if(!DRILL[id])return;if(!els.length&&cfg.type==='bar')els=ch.getElementsAtEventForMode(ev.native||ev,'nearest',{intersect:false,axis:cfg.options.indexAxis==='y'?'y':'x'},true);if(!els.length)return;const r=DRILL[id](els[0].index,els[0].datasetIndex);if(r)openDrill(r.t,MD().filter(r.f))};
-cfg.options.onHover=(ev,els)=>{ev.native&&ev.native.target&&(ev.native.target.style.cursor=els.length&&DRILL[id]?'pointer':'default')};
+cfg.options.onClick=(ev,els,ch)=>{if(!DRILL[id])return;if(cfg.type==='bar')els=ch.getElementsAtEventForMode(ev.native||ev,'index',{intersect:false,axis:cfg.options.indexAxis==='y'?'y':'x'},true);if(!els.length)return;const r=DRILL[id](els[0].index,els[0].datasetIndex);if(r)openDrill(r.t,MD().filter(r.f))};
+cfg.options.onHover=(ev,els,ch)=>{if(!ev.native)return;let on=els.length>0;if(!on&&cfg.type==='bar'&&DRILL[id]){const a=ch.chartArea,x=ev.x,y=ev.y;on=x>=a.left&&x<=a.right&&y>=a.top&&y<=a.bottom}ev.native.target.style.cursor=on&&DRILL[id]?'pointer':'default'};
 CH[id]=new Chart(el,cfg)}
 function drB(id,name,fn,extra){DRILL[id]=i=>{const e=BAR_E[id];if(!e||!e[i])return null;const k=e[i][0];return{t:name+': '+k,f:r=>fn(r)===k&&(!extra||extra(r))}}}
 function drW(id,tone){DRILL[id]=i=>{const e=BAR_E[id];if(!e||!e[i])return null;const k=norm(e[i][0]);return{t:'Titulares con "'+e[i][0]+'"'+(tone?' · '+tone+'s':''),f:r=>(!tone||r.t===tone)&&norm(r.tit).includes(k)}}}
@@ -1313,6 +1324,28 @@ bars('a-tipo',g(r=>r.tipo||'Otros',8),C.bar,f);bars('x-amed',g(r=>r.medio,10),C.
 drB('a-tipo','Positivas en',r=>r.tipo||'Otros',pv);drB('x-amed','Positivas en',r=>r.medio,pv);drB('a-eje','Positivas del eje',r=>r.eje||'Sin eje asignado',pv);drB('x-aet','Positivas del tema',r=>r.etq||'Sin tema',pv);
 const ap=grp(A,r=>r.medio,80).map(([k])=>{const q=A.filter(r=>r.medio===k&&pv(r));return[k,q.length?Math.round(q.reduce((a,r)=>a+r.val,0)/q.length):0,q.length]}).filter(x=>x[2]>=2).sort((a,b)=>b[1]-a[1]).slice(0,10);
 bars('x-ahn',ap.map(x=>[x[0]+' ('+x[2]+')',x[1]]),C.bar,f);DRILL['x-ahn']=i=>ap[i]&&{t:'Positivas en '+ap[i][0],f:r=>r.medio===ap[i][0]&&pv(r)}}
+
+/* Concentración de la cobertura */
+let CONC={};
+function conc(A){const el=$('#conc');if(!el)return;const n=A.length;if(!n){el.innerHTML='<p class="mu">Sin notas en el período.</p>';return}
+const all=grp(A,r=>r.medio,999),tot=all.length,upto=p=>{let a=0,k=0;for(const x of all){a+=x[1];k++;if(a>=n*p)break}return k};
+const k50=upto(.5),k80=upto(.8),of=A.filter(isOfi).length,pv=n-of,pc=v=>Math.round(v/n*100);
+const names=k=>all.slice(0,k).map(x=>x[0]),list=(k,m)=>{const a=names(k);return a.length<=m?a.join(', '):a.slice(0,m).join(', ')+' y '+(a.length-m)+' más'};
+CONC={k50:names(k50),k80:names(k80),all};
+el.innerHTML='<div class="cc4">'+
+'<button class="st1" data-c="k50"><small>La mitad de las notas</small><b>'+k50+'<em>de '+tot+' medios</em></b><span>'+esc(list(k50,4))+'</span></button>'+
+'<button data-c="k80"><small>El 80% de las notas</small><b>'+k80+'<em>de '+tot+' medios</em></b><span>'+esc(list(k80,3))+'</span></button>'+
+'<button data-c="ofi"><small>En medios del Estado</small><b>'+pc(of)+'%<em>'+of.toLocaleString('es-PE')+' notas</em></b><span>Andina, TV Perú, TV Perú Noticias, Radio Nacional y El Peruano</span></button>'+
+'<button data-c="pri"><small>En medios privados</small><b>'+pc(pv)+'%<em>'+pv.toLocaleString('es-PE')+' notas</em></b><span>Todos los demás medios</span></button></div>'+
+'<div class="share">'+(()=>{const top=all.slice(0,8),rest=n-top.reduce((s,x)=>s+x[1],0),cols=['#3b0a15','#5a0c1d','#7a0f26','#9c112e','#c8102e','#d9465d','#e5788a','#efa3b0'];
+return top.map((x,i)=>{const w=x[1]/n*100;return'<button data-m="'+esc(x[0])+'" style="flex:'+x[1]+' 1 0;background:'+cols[i]+'" title="'+esc(x[0])+': '+x[1]+' notas ('+Math.round(w)+'%)">'+(w>=4?'<span>'+esc(x[0])+'</span><em>'+Math.round(w)+'%</em>':'')+'</button>'}).join('')+(rest>0?'<button data-m="" style="flex:'+rest+' 1 0;background:var(--mu2)" title="Otros '+(tot-top.length)+' medios: '+rest+' notas">'+(rest/n>=.04?'<span>Otros '+(tot-top.length)+'</span><em>'+Math.round(rest/n*100)+'%</em>':'')+'</button>':'')})()+'</div>'+
+'<div class="shl"><span>Participación de cada medio en el total de notas (los 8 con más notas y el resto)</span><span>100% = '+n.toLocaleString('es-PE')+' notas</span></div>'}
+document.addEventListener('click',e=>{const b=e.target.closest('#conc [data-c],#conc [data-m]');if(!b)return;const A=MD();
+if(b.dataset.c==='k50'){const S=new Set(CONC.k50);openDrill('Medios que reúnen la mitad de las notas',A.filter(r=>S.has(r.medio)))}
+else if(b.dataset.c==='k80'){const S=new Set(CONC.k80);openDrill('Medios que reúnen el 80% de las notas',A.filter(r=>S.has(r.medio)))}
+else if(b.dataset.c==='ofi')openDrill('Notas en medios del Estado',A.filter(isOfi));
+else if(b.dataset.c==='pri')openDrill('Notas en medios privados',A.filter(r=>!isOfi(r)));
+else if('m' in b.dataset){const m=b.dataset.m;if(m)openDrill('Medio: '+m,A.filter(r=>r.medio===m));else{const S=new Set(CONC.all.slice(0,8).map(x=>x[0]));openDrill('Otros medios',A.filter(r=>!S.has(r.medio)))}}});
 
 let HMM='n',HMA=[];
 function heatmap(A){HMA=A;const FJ=[['Madrugada','0–6 h',0,6],['Mañana','6–12 h',6,12],['Tarde','12–18 h',12,18],['Noche','18–24 h',18,24]],DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
