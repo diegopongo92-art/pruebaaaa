@@ -165,6 +165,32 @@ canvas{cursor:default}
 @media(hover:hover){.share>button:hover{filter:brightness(1.15)}}
 .shl{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--mu);margin:6px 2px 0}
 @media(max-width:900px){.cc4{grid-template-columns:1fr 1fr}}
+.ccx{margin:0 0 16px;padding:14px 18px;border-radius:18px;background:var(--rx);color:var(--ink);font-size:14.5px;font-weight:600;line-height:1.55}.ccx b{color:var(--acc2);font-weight:800}
+:root[data-theme=dark] .ccx b{color:var(--acc)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.cbox h4{margin:0 0 4px;font-size:14px;font-weight:800;letter-spacing:-.015em}.cbox>p{margin:0 0 12px;font-size:12.5px;font-weight:500;color:var(--mu);line-height:1.45}
+.rkt{width:100%;border-collapse:collapse;table-layout:auto}
+.rkt th{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:6px 8px;font-size:11.5px;text-align:left;border-bottom:1px solid var(--line)}
+.rkt td{padding:7px 8px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line);vertical-align:middle}
+.rkt tr.rw{cursor:pointer}@media(hover:hover){.rkt tr.rw:hover td{background:var(--mist)}}
+.rkt .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.rkt .pos{color:var(--mu);width:38px;white-space:nowrap}
+.rkt .ac{width:34%}.rkt .ac div{display:flex;align-items:center;gap:8px}.rkt .ac i{display:block;height:8px;border-radius:999px;background:var(--bar);flex:none}.rkt .ac em{font-style:normal;font-size:12px;font-weight:700;color:var(--mu)}
+.rkt .bdg{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--rn);color:#8a5d00;font-size:10.5px;font-weight:800;vertical-align:1px}
+.rkt tr.cut td{padding:6px 8px;background:var(--rx);color:var(--acc2);font-size:12px;font-weight:800;border-bottom:0}
+:root[data-theme=dark] .rkt tr.cut td{color:var(--acc)}
+.rkw{max-height:520px;overflow:auto;margin:0 -4px;padding:0 4px}
+.eg{display:flex;height:44px;border-radius:14px;overflow:hidden;gap:2px;margin-bottom:14px}
+.eg>button{border:0;color:#fff;font:800 13px/1.1 var(--sans);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden}
+.eg small{font-weight:600;opacity:.85}
+.tl3{display:grid;gap:10px}
+.tl3 button{border:0;background:none;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.tl3 .lb{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:5px}.tl3 .lb span{color:var(--mu);font-weight:600}
+.tl3 .br{display:flex;height:22px;border-radius:999px;overflow:hidden;gap:2px}.tl3 .br i{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:11px;font-weight:800;min-width:0;overflow:hidden}
+.k2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.k2 button{text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.k2 b{display:block;font:800 26px/1.05 var(--sans);letter-spacing:-.03em;color:var(--acc)}.k2 small{display:block;font-size:12px;font-weight:700;color:var(--mu);margin-bottom:4px}.k2 span{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-top:4px;line-height:1.4}
+@media(max-width:1099px){.cgrid{grid-template-columns:1fr}}
 /* Lista de claves */
 .brief{display:flex;flex-direction:column;gap:8px}
 .ins-c{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
@@ -273,7 +299,7 @@ td.c-f{box-shadow:inset 4px 0 0 var(--mu2)}tr.t-p td.c-f{box-shadow:inset 4px 0 
 .bd::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
 .bd.p{background:var(--rp);color:var(--pos)}.bd.n{background:var(--rn);color:#a36f00}.bd.x{background:var(--rx);color:var(--neg)}
 :root[data-theme=dark] .bd.n{color:var(--neu)}
-.sumc{color:var(--ink2);font-weight:500;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.sumc{color:var(--ink2);font-weight:500;font-size:13.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
 .sumc.open{-webkit-line-clamp:unset;display:block}
 .c-l{text-align:right}.c-l .ext{display:block;margin-top:8px;font-size:12px;font-weight:600;color:var(--mu);text-decoration:none}
 tr.empty td{text-align:center;padding:60px 20px;color:var(--ink2);font-size:14px}
@@ -331,10 +357,10 @@ tr.empty td{text-align:center;padding:60px 20px;color:var(--ink2);font-size:14px
 .vh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:20px 22px 12px}
 .vt{font:800 21px/1.25 var(--sans);letter-spacing:-.025em}.vme{font-size:12.5px;font-weight:600;color:var(--mu);margin-top:6px}
 .vx{width:38px;height:38px;border-radius:999px;border:0;background:var(--mist);flex:none}
-.vc{padding:6px 22px 14px;overflow:auto;flex:1;display:flex;flex-direction:column;align-items:center;gap:12px}
+.vc{padding:6px 22px 14px;overflow:auto;flex:1;display:flex;flex-direction:column;align-items:center;gap:14px}
 .vc iframe,.vc video{border:0;border-radius:18px;background:#000;width:100%}.vc audio{width:100%}
 .vr-w{aspect-ratio:16/9}.vr-v{width:min(100%,360px)!important;height:min(70dvh,640px)}.vr-a{height:180px;background:none!important}
-.vs{width:100%;font-size:14px;line-height:1.6;color:var(--ink2);background:var(--mist);border-radius:18px;padding:14px 16px;max-height:22dvh;overflow:auto}
+.vs{order:-1;width:100%;font-size:15.5px;font-weight:500;line-height:1.7;color:var(--ink);background:var(--mist);border-radius:18px;padding:16px 20px;flex:none;max-height:none;overflow:visible;white-space:pre-line}.vs::before{content:'Resumen de la nota';display:block;font-size:12px;font-weight:800;color:var(--acc);margin-bottom:6px;letter-spacing:.01em}
 .vg{background:var(--mist);border-radius:18px;padding:20px;text-align:center;width:100%;color:var(--mu)}
 .vg2{width:100%}.vg2 iframe{background:#fff}
 .vf{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 22px 18px;flex-wrap:wrap}
@@ -534,11 +560,11 @@ a.pcard,div.pcard{display:flex;align-items:stretch;gap:9px;break-inside:avoid;bo
 
  <section class="view" id="v-medios"><div class="g">
   <div class="card" style="grid-column:1/13;height:460px"><div class="ch"><div><h3>Medios con más menciones</h3><p>Cada barra se divide por criterio: verde positivas, amarillo neutras, rojo negativas</p></div></div><div class="cv"><canvas id="g-med"></canvas></div></div>
-  <div class="card" style="grid-column:1/8;grid-row:span 2"><div class="ch"><div><h3>Volumen y trato por medio</h3><p>Cada círculo es un medio (3 o más notas). Más a la derecha = más notas. Más arriba = mayor proporción de notas positivas. Círculo más grande = más ahorro publicitario.</p></div></div><div class="cv"><canvas id="x-bub"></canvas></div></div>
+  <div class="card" style="grid-column:1/8;grid-row:span 2"><div class="ch"><div><h3>Volumen y trato por medio</h3><p>Cada círculo es un medio (3 o más notas). Más a la derecha = más notas; más arriba = mayor proporción de positivas; círculo más grande = más ahorro publicitario. Las líneas punteadas marcan el promedio y dividen el gráfico en cuatro zonas.</p></div></div><div class="cv"><canvas id="x-bub"></canvas></div></div>
   <div class="card" style="grid-column:8/13;grid-row:span 2"><div class="ch"><div><h3>Criterio por medio</h3><p>Del medio más favorable (arriba) al menos favorable</p></div></div><div class="cv"><canvas id="x-med100"></canvas></div></div>
   <div class="card" style="grid-column:1/8;height:430px"><div class="ch"><div><h3>Qué ejes cubre cada medio</h3><p>Número de notas. Más oscuro = más notas.</p></div></div><div class="ctab" style="align-self:flex-start;margin-bottom:10px"><button class="on" data-p="m1">Por medio</button><button data-p="m2">Por tipo de medio</button></div><div class="pane on" data-pane="m1"><div id="x-m2" class="mxw"></div></div><div class="pane" data-pane="m2"><div id="x-m1" class="mxw"></div></div></div>
   <div class="card" style="grid-column:8/13;height:430px"><div class="ch"><div><h3>Origen de las notas</h3><p>Cómo llegó cada nota a los medios, según la ficha</p></div></div><div class="cv"><canvas id="c-ori"></canvas></div></div>
-  <div class="card" style="grid-column:1/13;height:auto;min-height:340px"><div class="ch"><div><h3>¿Quiénes concentran la cobertura?</h3><p>Cuántos medios reúnen la mayor parte de las notas, y qué parte sale en medios del Estado. Haga clic en un dato o en un tramo de la barra para ver esas notas.</p></div></div><div id="conc"></div></div>
+  <div class="card" style="grid-column:1/13;height:auto"><div class="ch"><div><h3>¿Quiénes concentran la cobertura?</h3><p>Responde dos preguntas: ¿la cobertura depende de pocos medios o está repartida? y ¿cuánto pesan los medios del Estado frente a los privados? Haga clic en cualquier fila o barra para ver esas notas.</p></div></div><div id="conc"></div></div>
  </div></section>
 
 <section class="view" id="v-mapa"><div class="g">
@@ -1288,7 +1314,7 @@ const mn=grp(A,r=>r.medio,60).map(([k,c])=>({l:k,n:c,neu:A.filter(r=>r.medio===k
 $('#r-neu').innerHTML=rankHTML(mn.map(x=>({...x,p:x.neu/mxn})),T.Neutra,r=>r.neu+' <small>de '+r.n+' ('+Math.round(r.neu/r.n*100)+'%)</small>');
 bars('x-pal',palabras(A,true).slice(0,14).map(o=>[o.w,o.n]));bars('x-frase',frases(A,true).slice(0,14));
 bars('x-wpos',palabras(A.filter(r=>r.t==='Positiva'),true).slice(0,14).map(o=>[o.w,o.n]),C.pos);bars('x-wneg',palabras(A.filter(r=>r.t==='Negativa'),true).slice(0,14).map(o=>[o.w,o.n]),C.neg);drW('x-pal');drW('x-frase');drW('x-wpos','Positiva');drW('x-wneg','Negativa')}
-function vMedios(A){medStack(A);bubble(A);{const ch=CH['x-bub'];if(ch){const ds=ch.data.datasets[0].data;if(ds.length){ds.forEach(o=>o.r=4+(o.r-5)*.65);const xs=ds.map(o=>o.x),ys=ds.map(o=>o.y),xr=Math.max(...xs)-Math.min(...xs)||10,yr=Math.max(...ys)-Math.min(...ys)||10,sx=ch.options.scales.x,sy=ch.options.scales.y;sx.beginAtZero=false;sx.grace=0;sx.suggestedMin=Math.max(0,Math.floor(Math.min(...xs)-xr*.18));sx.suggestedMax=Math.ceil(Math.max(...xs)+xr*.18);sy.suggestedMin=Math.max(0,Math.floor(Math.min(...ys)-yr*.25));sy.suggestedMax=Math.min(100,Math.ceil(Math.max(...ys)+yr*.25));sy.afterBuildTicks=undefined;delete sx.min;delete sx.max;delete sy.min;delete sy.max;sy.max=undefined;sy.ticks.maxTicksLimit=6;ch.update()}}}pct100('x-med100',A,r=>r.medio,16);bars('c-ori',grp(A,r=>r.ori,8));
+function vMedios(A){medStack(A);bubble(A);pct100('x-med100',A,r=>r.medio,16);bars('c-ori',grp(A,r=>r.ori,8));
 matrix('x-m2',A,r=>r.eje,r=>r.medio,8,6);matrix('x-m1',A,r=>r.eje,r=>r.tipo,8,5);conc(A);drB('c-ori','Origen',r=>r.ori);
 DRILL['x-bub']=i=>{const k=CH['x-bub'].data.datasets[0].data[i].k;return{t:'Medio: '+k,f:r=>r.medio===k}};}
 
@@ -1328,24 +1354,48 @@ bars('x-ahn',ap.map(x=>[x[0]+' ('+x[2]+')',x[1]]),C.bar,f);DRILL['x-ahn']=i=>ap[
 /* Concentración de la cobertura */
 let CONC={};
 function conc(A){const el=$('#conc');if(!el)return;const n=A.length;if(!n){el.innerHTML='<p class="mu">Sin notas en el período.</p>';return}
-const all=grp(A,r=>r.medio,999),tot=all.length,upto=p=>{let a=0,k=0;for(const x of all){a+=x[1];k++;if(a>=n*p)break}return k};
-const k50=upto(.5),k80=upto(.8),of=A.filter(isOfi).length,pv=n-of,pc=v=>Math.round(v/n*100);
-const names=k=>all.slice(0,k).map(x=>x[0]),list=(k,m)=>{const a=names(k);return a.length<=m?a.join(', '):a.slice(0,m).join(', ')+' y '+(a.length-m)+' más'};
-CONC={k50:names(k50),k80:names(k80),all};
-el.innerHTML='<div class="cc4">'+
-'<button class="st1" data-c="k50"><small>La mitad de las notas</small><b>'+k50+'<em>de '+tot+' medios</em></b><span>'+esc(list(k50,4))+'</span></button>'+
-'<button data-c="k80"><small>El 80% de las notas</small><b>'+k80+'<em>de '+tot+' medios</em></b><span>'+esc(list(k80,3))+'</span></button>'+
-'<button data-c="ofi"><small>En medios del Estado</small><b>'+pc(of)+'%<em>'+of.toLocaleString('es-PE')+' notas</em></b><span>Andina, TV Perú, TV Perú Noticias, Radio Nacional y El Peruano</span></button>'+
-'<button data-c="pri"><small>En medios privados</small><b>'+pc(pv)+'%<em>'+pv.toLocaleString('es-PE')+' notas</em></b><span>Todos los demás medios</span></button></div>'+
-'<div class="share">'+(()=>{const top=all.slice(0,8),rest=n-top.reduce((s,x)=>s+x[1],0),cols=['#3b0a15','#5a0c1d','#7a0f26','#9c112e','#c8102e','#d9465d','#e5788a','#efa3b0'];
-return top.map((x,i)=>{const w=x[1]/n*100;return'<button data-m="'+esc(x[0])+'" style="flex:'+x[1]+' 1 0;background:'+cols[i]+'" title="'+esc(x[0])+': '+x[1]+' notas ('+Math.round(w)+'%)">'+(w>=4?'<span>'+esc(x[0])+'</span><em>'+Math.round(w)+'%</em>':'')+'</button>'}).join('')+(rest>0?'<button data-m="" style="flex:'+rest+' 1 0;background:var(--mu2)" title="Otros '+(tot-top.length)+' medios: '+rest+' notas">'+(rest/n>=.04?'<span>Otros '+(tot-top.length)+'</span><em>'+Math.round(rest/n*100)+'%</em>':'')+'</button>':'')})()+'</div>'+
-'<div class="shl"><span>Participación de cada medio en el total de notas (los 8 con más notas y el resto)</span><span>100% = '+n.toLocaleString('es-PE')+' notas</span></div>'}
+const all=grp(A,r=>r.medio,999),tot=all.length,pc=v=>Math.round(v/n*100),pc1=v=>(v/n*100).toFixed(1).replace('.',',');
+let a=0;const cum=all.map(x=>(a+=x[1])/n*100),k50=cum.findIndex(v=>v>=50)+1,k80=cum.findIndex(v=>v>=80)+1;
+const OF=A.filter(isOfi),PV=A.filter(r=>!isOfi(r)),per=$('#dc').textContent.split(' · ')[0];
+CONC={k50:all.slice(0,k50).map(x=>x[0]),k80:all.slice(0,k80).map(x=>x[0]),all};
+const lead=all[0],ofM=new Set(OF.map(r=>r.medio)).size;
+const tones=s=>{const t=s.length||1,c=k=>s.filter(r=>r.t===k).length;return[c('Positiva'),c('Neutra'),c('Negativa')].map(v=>[v,Math.round(v/t*100)])};
+const tOF=tones(OF),tPV=tones(PV);
+let txt='En <b>'+esc(per.toLowerCase())+'</b> hubo <b>'+n.toLocaleString('es-PE')+' notas</b> en <b>'+tot+' medios</b>. El medio con más notas fue <b>'+esc(lead[0])+'</b> ('+lead[1].toLocaleString('es-PE')+' notas, '+pc(lead[1])+'% del total). Solo <b>'+k50+' medio'+(k50>1?'s':'')+'</b> reúne'+(k50>1?'n':'')+' la mitad de las notas y <b>'+k80+'</b> reúnen el 80%: '+(k50/tot<=.25?'la cobertura está <b>concentrada</b> en pocos medios.':'la cobertura está <b>bastante repartida</b> entre los medios.')+' Los <b>medios del Estado</b> ('+ofM+') publicaron el <b>'+pc(OF.length)+'%</b> de las notas y los <b>privados</b>, el <b>'+pc(PV.length)+'%</b>.';
+if(OF.length&&PV.length)txt+=' En los medios del Estado, el '+tOF[0][1]+'% de las notas fue positiva; en los privados, el '+tPV[0][1]+'%.';
+const rows=all.slice(0,25).map((x,i)=>{const of=isOfi({medio:x[0]});let h='<tr class="rw" data-m="'+esc(x[0])+'"><td class="pos">'+(i+1)+'</td><td>'+esc(x[0])+(of?'<span class="bdg">Estado</span>':'')+'</td><td class="n">'+x[1].toLocaleString('es-PE')+'</td><td class="n">'+pc1(x[1])+'%</td><td class="ac"><div><i style="width:'+Math.max(2,cum[i]*.7)+'%"></i><em>'+Math.round(cum[i])+'%</em></div></td></tr>';
+if(i+1===k50)h+='<tr class="cut"><td colspan="5">▲ Estos '+k50+' medios suman la mitad (50%) de todas las notas</td></tr>';
+if(i+1===k80&&k80!==k50)h+='<tr class="cut"><td colspan="5">▲ Estos '+k80+' medios suman el 80% de todas las notas</td></tr>';return h}).join('');
+const cl=['var(--pos)','var(--neu)','var(--neg)'],tbar=(lbl,s,t,key)=>'<button data-c="'+key+'"><div class="lb">'+lbl+'<span>'+s.length.toLocaleString('es-PE')+' notas</span></div><div class="br">'+t.map((v,i)=>v[0]?'<i style="flex:'+v[0]+' 1 0;background:'+cl[i]+'">'+(v[1]>=8?v[1]+'%':'')+'</i>':'').join('')+'</div></button>';
+el.innerHTML='<p class="ccx">'+txt+'</p><div class="cgrid"><div class="cbox"><h4>Ranking de medios por número de notas</h4><p>La última columna es el <b>acumulado</b>: cuánto suman ese medio y todos los que están arriba. Las franjas rojas marcan dónde se llega a la mitad y al 80% de las notas.</p><div class="rkw"><table class="rkt"><thead><tr><th>#</th><th>Medio</th><th class="n">Notas</th><th class="n">% del total</th><th>Acumulado</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+(tot>25?'<p style="margin:10px 0 0;font-size:12px;color:var(--mu)">Se muestran los 25 medios con más notas de '+tot+'.</p>':'')+'</div>'+
+'<div><div class="cbox"><h4>Medios del Estado frente a medios privados</h4><p>Qué parte de las notas salió en cada grupo y cómo trató cada uno a la Presidencia (verde = positivas, amarillo = neutras, rojo = negativas).</p>'+
+'<div class="lb" style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px"><span style="color:var(--wine2)">■ Estado: '+pc(OF.length)+'% ('+OF.length.toLocaleString('es-PE')+')</span><span style="color:var(--mu)">Privados: '+pc(PV.length)+'% ('+PV.length.toLocaleString('es-PE')+') ■</span></div><div class="eg"><button data-c="ofi" title="Medios del Estado" style="flex:'+OF.length+' 1 0;background:var(--wine2)"></button><button data-c="pri" title="Medios privados" style="flex:'+PV.length+' 1 0;background:var(--mu)"></button></div>'+
+'<div class="tl3">'+tbar('Medios del Estado',OF,tOF,'ofi')+tbar('Medios privados',PV,tPV,'pri')+tbar('Todas las notas',A,tones(A),'all')+'</div>'+
+'<p style="margin:12px 0 0;font-size:12px;color:var(--mu);line-height:1.45">Medios del Estado: Andina, TV Perú, TV Perú Noticias, Radio Nacional y El Peruano.</p></div>'+
+'<div class="k2"><button data-c="k50"><small>La mitad de las notas</small><b>'+k50+' de '+tot+'</b><span>medios: '+esc(CONC.k50.slice(0,4).join(', '))+(k50>4?' y '+(k50-4)+' más':'')+'</span></button><button data-c="k80"><small>El 80% de las notas</small><b>'+k80+' de '+tot+'</b><span>medios con más notas</span></button></div></div></div>'}
 document.addEventListener('click',e=>{const b=e.target.closest('#conc [data-c],#conc [data-m]');if(!b)return;const A=MD();
 if(b.dataset.c==='k50'){const S=new Set(CONC.k50);openDrill('Medios que reúnen la mitad de las notas',A.filter(r=>S.has(r.medio)))}
 else if(b.dataset.c==='k80'){const S=new Set(CONC.k80);openDrill('Medios que reúnen el 80% de las notas',A.filter(r=>S.has(r.medio)))}
 else if(b.dataset.c==='ofi')openDrill('Notas en medios del Estado',A.filter(isOfi));
 else if(b.dataset.c==='pri')openDrill('Notas en medios privados',A.filter(r=>!isOfi(r)));
-else if('m' in b.dataset){const m=b.dataset.m;if(m)openDrill('Medio: '+m,A.filter(r=>r.medio===m));else{const S=new Set(CONC.all.slice(0,8).map(x=>x[0]));openDrill('Otros medios',A.filter(r=>!S.has(r.medio)))}}});
+else if(b.dataset.c==='all')openDrill('Todas las notas',A);
+else if(b.dataset.m)openDrill('Medio: '+b.dataset.m,A.filter(r=>r.medio===b.dataset.m))});
+
+/* Burbujas con zonas y promedios */
+function bubble(A){const bm=grp(A,r=>r.medio,14).map(([k,c])=>{const s=A.filter(r=>r.medio===k);return{k,n:c,y:Math.round(s.filter(r=>r.t==='Positiva').length/c*100),v:s.reduce((a,r)=>a+(r.t==='Positiva'?r.val:0),0)}}).filter(o=>o.n>=3),mv=Math.max(1,...bm.map(o=>o.v));
+fitH('x-bub',480);emptyC('x-bub',bm.length,'Hace falta al menos un medio con 3 notas');if(!bm.length){mk('x-bub',{type:'bubble',data:{datasets:[]},options:O});return}
+const xs=bm.map(o=>o.n),ys=bm.map(o=>o.y),xr=Math.max(...xs)-Math.min(...xs)||10,yr=Math.max(...ys)-Math.min(...ys)||10,ax=xs.reduce((a,b)=>a+b,0)/xs.length,ay=Math.round(A.filter(r=>r.t==='Positiva').length/Math.max(1,A.length)*100);
+const GRID='rgba(110,40,55,.16)';
+const QD={id:'qd',beforeDatasetsDraw(ch){const{ctx,chartArea:a,scales:{x,y}}=ch;ctx.save();ctx.fillStyle=document.documentElement.dataset.theme==='dark'?'rgba(255,255,255,.035)':'rgba(248,241,243,.9)';ctx.fillRect(a.left,a.top,a.width,a.height);
+const px=x.getPixelForValue(ax),py=y.getPixelForValue(ay);ctx.strokeStyle=C.mu;ctx.setLineDash([6,5]);ctx.lineWidth=1.3;ctx.beginPath();if(px>a.left&&px<a.right){ctx.moveTo(px,a.top);ctx.lineTo(px,a.bottom)}if(py>a.top&&py<a.bottom){ctx.moveTo(a.left,py);ctx.lineTo(a.right,py)}ctx.stroke();ctx.setLineDash([]);
+ctx.font='700 11px '+MONO;ctx.fillStyle=C.mu;ctx.textBaseline='top';
+const q=(t,xx,yy,al)=>{ctx.textAlign=al;ctx.fillText(t,xx,yy)};q('Más notas y más positivas',a.right-8,a.top+8,'right');q('Menos notas, más positivas',a.left+8,a.top+8,'left');ctx.textBaseline='bottom';q('Más notas, menos positivas',a.right-8,a.bottom-8,'right');q('Menos notas y menos positivas',a.left+8,a.bottom-8,'left');
+ctx.textBaseline='bottom';ctx.textAlign='left';if(px>a.left&&px<a.right)ctx.fillText('Promedio: '+Math.round(ax)+' notas',px+6,a.bottom-24);if(py>a.top&&py<a.bottom)ctx.fillText('Promedio: '+ay+'% positivas',a.left+8,py-4);ctx.restore()}};
+mk('x-bub',{type:'bubble',data:{datasets:[{data:bm.map(o=>({x:o.n,y:o.y,r:4+Math.sqrt(o.v/mv)*9,k:o.k,v:o.v,n:o.n})),backgroundColor:bm.map(o=>o.y>=ay?hexA(C.pos,.35):hexA(C.neg,.3)),borderColor:bm.map(o=>o.y>=ay?C.pos:C.neg),borderWidth:1.6,clip:false}]},plugins:[QD,BL],
+options:{...O,layout:{padding:{top:16,right:40,bottom:4,left:4}},plugins:{legend:{display:false},datalabels:{display:false},tooltip:{callbacks:{label:c=>{const d=c.raw;return[d.k,d.n+' notas · '+d.y+'% positivas',d.v?'Ahorro de notas positivas: '+money(d.v,0):'Sin ahorro registrado']}}}},
+scales:{x:{suggestedMin:Math.max(0,Math.floor(Math.min(...xs)-xr*.15)),suggestedMax:Math.ceil(Math.max(...xs)+xr*.15),border:{display:true,color:GRID},grid:{color:GRID,lineWidth:1},title:{display:true,text:'Número de notas  →',color:C.ink2,font:{size:12,weight:'700'}},ticks:{precision:0,color:C.ink2,font:{size:11}}},
+y:{suggestedMin:Math.max(0,Math.floor(Math.min(...ys)-yr*.25)),suggestedMax:Math.min(100,Math.ceil(Math.max(...ys)+yr*.25)),border:{display:true,color:GRID},grid:{color:GRID,lineWidth:1},title:{display:true,text:'% de notas positivas  →',color:C.ink2,font:{size:12,weight:'700'}},ticks:{callback:v=>v+'%',color:C.ink2,font:{size:11},maxTicksLimit:7}}}}});
+DRILL['x-bub']=i=>bm[i]&&{t:'Medio: '+bm[i].k,f:r=>r.medio===bm[i].k}}
 
 let HMM='n',HMA=[];
 function heatmap(A){HMA=A;const FJ=[['Madrugada','0–6 h',0,6],['Mañana','6–12 h',6,12],['Tarde','12–18 h',12,18],['Noche','18–24 h',18,24]],DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
