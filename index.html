@@ -334,7 +334,8 @@ tr.empty td{text-align:center;padding:60px 20px;color:var(--ink2);font-size:14px
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;width:100%;flex:none}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;transition:transform .12s var(--ease)}.chip b{margin-left:4px}
 .chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-#panel{overflow:auto}
+#panel{overflow:hidden;display:flex;flex-direction:column}#panel>*{flex:none}#panel .ls{flex:1 1 auto;min-height:120px;overflow:auto;margin-right:-8px;padding-right:8px}#panel .rk{overflow:auto;flex:1 1 auto;min-height:0}
+#panel .ls{min-height:200px}
 .ph{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 .ph h2{margin:0;font:800 26px/1.1 var(--sans);letter-spacing:-.035em}.ph>div{display:flex;gap:6px}
 .ph .ba{height:34px;padding:0 14px;font-size:12.5px}
@@ -410,6 +411,7 @@ tr.empty td{text-align:center;padding:60px 20px;color:var(--ink2);font-size:14px
  .scroll,.mxw,.hmw{max-height:none;overflow:visible;flex:none}
  .hmx{height:auto;grid-auto-rows:40px}
  .mapc{min-height:520px}
+ #v-mapa .g>.card{height:auto!important}#panel .ls{max-height:60vh}
  .tbx{overflow:visible}
  th{position:static}
  .rprev{position:fixed;left:10px;right:10px;top:10px;width:auto;max-height:70dvh}
@@ -580,9 +582,9 @@ a.pcard,div.pcard{display:flex;align-items:stretch;gap:9px;break-inside:avoid;bo
  </div></section>
 
 <section class="view" id="v-mapa"><div class="g">
-  <div class="card mapc" style="grid-column:1/6"><button class="btn mz" id="mz" onclick="sel=null;draw()">Ver todo el Perú</button><svg id="map" viewBox="-3 -4 386 560" role="img" aria-label="Mapa de menciones por región"></svg><div class="mlg"><span>Sin menciones</span><i class="m0"></i><i class="mg"></i><span id="lg1">1</span></div><div class="chips" id="chips"></div></div>
-  <div class="card" id="panel" style="grid-column:6/13"></div>
-  <div class="card" style="grid-column:6/13"><div class="ch"><div><h3>Regiones sin menciones</h3><p>Sin ninguna nota en el período seleccionado</p></div></div><div class="scroll"><div class="rg2" id="r-reg"></div></div></div>
+  <div class="card mapc" style="grid-column:1/6;height:680px"><button class="btn mz" id="mz" onclick="sel=null;draw()">Ver todo el Perú</button><svg id="map" viewBox="-3 -4 386 560" role="img" aria-label="Mapa de menciones por región"></svg><div class="mlg"><span>Sin menciones</span><i class="m0"></i><i class="mg"></i><span id="lg1">1</span></div><div class="chips" id="chips"></div></div>
+  <div class="card" id="panel" style="grid-column:6/13;height:680px"></div>
+  <div class="card" style="grid-column:1/13"><div class="ch"><div><h3>Regiones sin menciones</h3><p>Sin ninguna nota en el período seleccionado</p></div></div><div class="scroll"><div class="rg2" id="r-reg"></div></div></div>
  </div></section>
 
  <section class="view" id="v-ahorro"><div class="g">
@@ -1124,7 +1126,7 @@ mk(id,{type:'bar',data:{labels,datasets:Object.keys(Q).map(k=>({label:k,data:L.m
 
 /* ===== DESPACHO ===== */
 function draw(){setHdr();if(!ALL.length&&tab!=='tabla')return;palette();if(tab==='tabla')return;const A=MD();
-if(tab==='general')vResumen(A);if(tab==='semaforo')vImagen(A);if(tab==='medios')vMedios(A);if(tab==='mapa'){map(A);panel(A);if(!sel)panel0(A);zoomSync();regsSin(A)}if(tab==='ahorro')vValor(A)}
+if(tab==='general')vResumen(A);if(tab==='semaforo')vImagen(A);if(tab==='medios')vMedios(A);if(tab==='mapa'){map(A);panel(A);if(!sel)panel0(A);zoomSync();regsSin(A);const bf=$('#bf');if(bf)bf.onclick=()=>{const L=PL.slice(),per=$('#dc').textContent.split(' · ')[0];DSEL=new Set(L);DSEL.t='Región: '+(sel==='SIN'?'sin ámbito':tit(sel))+' · '+per+' ('+L.length+')';mode='sel';$$('#seg [data-m]').forEach(x=>x.classList.remove('on'));$('#rb').classList.remove('on');$('.tab[data-t=tabla]').click();runT()}}if(tab==='ahorro')vValor(A)}
 
 /* ===== RESUMEN ===== */
 const kpi=(l,v,sub,extra,cl)=>'<div class="kpi '+(cl||'')+'"><span class="eb">'+l+'</span><b class="kv">'+v+'</b>'+(extra||'')+'<span class="ks">'+(sub||'&nbsp;')+'</span></div>';
@@ -1452,7 +1454,7 @@ PL=L;el.innerHTML=`<div class="ph"><h2>${sel==='SIN'?'Sin ámbito indicado':tit(
 <div class="st"><div><b>${L.length}</b><span>Menciones</span></div><div class="p"><b>${t.Positiva}</b><span>Positivas</span></div><div class="n"><b>${t.Neutra}</b><span>Neutras</span></div><div class="x"><b>${t.Negativa}</b><span>Negativas</span></div></div>
 <div class="tb">${Object.keys(T).map(k=>`<i style="flex:${t[k]};background:${T[k]}"></i>`).join('')}</div>
 <h4 class="mu" style="margin:12px 0 4px">EJES DE GESTIÓN</h4>${grp(L,r=>r.eje,5).map(([k,c])=>`<div class="pbr"><span>${esc(k)}</span><div><i style="width:${c/L.length*100}%"></i></div><b>${c}</b></div>`).join('')||'<span class="mu">–</span>'}
-<div class="ls">${L.slice(0,60).map((r,i)=>`<div class="it" style="background:${BG[r.t]};border-color:${BD[r.t]}"><b><a href="#" onclick="openV('p',${i});return false">${esc(r.tit)} ▶</a></b><small>${esc(r.medio)} · ${esc(r.tipo)} · ${esc(r.fecha)}${r.eje?' · '+esc(r.eje):''}</small>${r.res?`<p>${esc(r.res)}</p>`:''}</div>`).join('')||'<p class="mu">Sin menciones en este período.</p>'}</div>`;
+<div class="ls">${L.map((r,i)=>`<div class="it" style="background:${BG[r.t]};border-color:${BD[r.t]}"><b><a href="#" onclick="openV('p',${i});return false">${esc(r.tit)} ▶</a></b><small>${esc(r.medio)} · ${esc(r.tipo)} · ${esc(r.fecha)}${r.eje?' · '+esc(r.eje):''}</small>${r.res?`<p>${esc(r.res)}</p>`:''}</div>`).join('')||'<p class="mu">Sin menciones en este período.</p>'}</div>`;
 $('#bx').onclick=()=>{sel=null;draw()};if($('#bf'))$('#bf').onclick=()=>{msSet('#f-reg',[sel]);mode_('month');$('.tab[data-t=tabla]').click()}}
 $('#map').onclick=e=>{const p=e.target.closest('[data-r]');if(p){sel=p.dataset.r;draw()}};
 $('#chips').onclick=e=>{const c=e.target.closest('.chip');if(c){sel=c.dataset.s;draw()}};
