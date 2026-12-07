@@ -686,8 +686,12 @@ let DSEL=null;
 function mode_(m){if(m!=='sel')DSEL=null;mode=m;$('#rb').classList.toggle('on',m==='rango');if(m==='hoy')$('#fd').value=ymd(HT);if(m!=='specific'&&m!=='hoy')$('#fd').value='';$$('#seg [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#fd').closest('.fd').classList.toggle('act',m==='specific');runT()}
 function runT(keep){if(!keep)LIM=200;const v=i=>$(i).value,hm=v('#fh')?(v('#fh').split(':')[0]*60+ +v('#fh').split(':')[1]):-1;
 const P=ALL.filter(per),D=P.filter(EST);PTOT=D;
-fill('#f-etq',[...new Set(D.map(r=>r.etq).filter(Boolean))].sort().map(x=>[x,x]),'Todas');
 const q=v('#q').toLowerCase();
+const FD=[['#f-etq',r=>r.etq,0,'Todas'],['#f-tono',r=>r.t,0,'Todos'],['#f-tipo',r=>r.tipo,0,'Todos'],['#f-med',r=>r.medio,0,'Todos'],['#f-eje',r=>r.eje,0,'Todos'],['#f-reg',r=>r.regs,1,'Todas'],['#f-ori',r=>r.ori,0,'Todos']];
+const base=D.filter(r=>(!q||(r.tit+' '+r.res).toLowerCase().includes(q))&&hourOK(r,hm)&&(!DSEL||DSEL.has(r)));
+FD.forEach(([id,fn,multi,all])=>{const m={};base.forEach(r=>{if(!FD.every(([j,g,mm])=>j===id||(mm?msAny(j,g(r)):msOk(j,g(r)))))return;const x=fn(r);(multi?x:[x]).forEach(k=>{if(k)m[k]=(m[k]||0)+1})});
+(SEL[id]||new Set()).forEach(k=>{if(!(k in m))m[k]=0});let o=Object.keys(m);o=id==='#f-tono'?['Positiva','Neutra','Negativa'].filter(k=>k in m):o.sort((a,b)=>m[b]-m[a]||a.localeCompare(b,'es'));
+fill(id,o.map(k=>[k,(id==='#f-reg'?tit(k):k)+' ('+m[k].toLocaleString('es-PE')+')']),all)});
 CUR=D.filter(r=>(!q||(r.tit+' '+r.res).toLowerCase().includes(q))&&msOk('#f-tono',r.t)&&msOk('#f-tipo',r.tipo)&&msOk('#f-eje',r.eje)&&msOk('#f-etq',r.etq)&&msAny('#f-reg',r.regs)&&msOk('#f-ori',r.ori)&&msOk('#f-med',r.medio)&&msOk('#f-tier',r.tier)&&hourOK(r,hm)&&(!DSEL||DSEL.has(r)));
 statusT(P);if(DSEL)$('#stt').innerHTML='<span class="selchip">'+esc(DSEL.t)+' <button onclick="mode_(\'hoy\')" aria-label="Quitar selección">✕</button></span>';setHdr();pulse(CUR);fcount();
 const safe=u=>/^https?:\/\//i.test(u||'')?u:'';
@@ -1424,6 +1428,10 @@ else{const c=M.cs[j];openDrill(c,A.filter(x=>M.cf(x)===c))}});
 
 /* Tops de medios por tipo */
 function topsTipo(A){[['tp-tv',/TELEVIS/],['tp-ra',/RADIO/],['tp-im',/IMPRES|PRENSA|DIARIO/],['tp-we',/WEB|DIGITAL/]].forEach(([id,re])=>{const S=A.filter(r=>re.test(norm(r.tipo)));const L=grp(S,r=>r.medio,10).map(([m])=>tri(m,S.filter(r=>r.medio===m),r=>r.medio===m&&re.test(norm(r.tipo))));stackH(id,L,{empty:'Sin notas de este tipo en el período'})})}
+
+/* Etiqueta del filtro: nombre legible, sin el conteo */
+function msLabel(id){const S=SEL[id],b=$('#ms-'+id.slice(1)+' .msb');if(!b)return;const n=S?S.size:0;b.classList.toggle('on',n>0);const nm=k=>{const o=[...$(id).options].find(o=>o.value===k);return o?o.textContent.replace(/ \([\d.,]+\)$/,''):(id==='#f-reg'?tit(k):k)};
+b.querySelector('span').textContent=n===0?MSL[id]:(n===1?nm([...S][0]):n+' seleccionadas');b.title=n?[...S].map(nm).join(', '):''}
 
 let HMM='n',HMA=[];
 function heatmap(A){HMA=A;const FJ=[['Madrugada','0–6 h',0,6],['Mañana','6–12 h',6,12],['Tarde','12–18 h',12,18],['Noche','18–24 h',18,24]],DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
