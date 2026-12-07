@@ -81,7 +81,7 @@ select:focus,input:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(
 .warn{display:none;background:var(--rn);border-radius:14px;padding:9px 14px;font-size:13px;font-weight:600}
 
 /* ===== Bento ===== */
-.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:auto;gap:14px;padding-bottom:6px}.g>.card{height:340px}.g>.card[style*="span 2"]{height:694px}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:auto;gap:14px;padding-bottom:6px}.g>.card{height:auto}
 .g .sh{grid-column:1/-1;margin:14px 4px -4px;font:800 20px/1.2 var(--sans);letter-spacing:-.03em}.g .sh:first-child{margin-top:0}.g .sh small{display:block;font-size:13px;font-weight:500;color:var(--mu);letter-spacing:0;margin-top:3px}
 .g>.sh{height:auto;grid-row:auto}
 .card{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--glass2);border:1px solid var(--edge);border-radius:24px;padding:16px 18px;box-shadow:var(--sh)}
@@ -91,9 +91,10 @@ select:focus,input:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(
 .ch p{margin:4px 0 0;color:var(--mu);font-size:12.5px;font-weight:500;line-height:1.4;max-width:62ch}
 .how{position:relative;display:block;margin:10px 0 0;padding:9px 12px 9px 38px;border-radius:14px;background:var(--mist);font-size:12px;font-weight:600;color:var(--ink2);line-height:1.4;flex:none}.how::before{content:'i';position:absolute;left:11px;top:9px;width:18px;height:18px;border-radius:50%;background:var(--wine2);color:#fff;font:800 11px/18px Georgia,serif;text-align:center;font-style:italic}
 .ch h3{font-size:15.5px}
-.cv{position:relative;flex:1;min-height:0}
+.cv{position:relative;flex:none;height:300px}
 .cv[data-empty]:not([data-empty=""])::after{content:attr(data-empty);position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mu);font-size:13px;font-weight:600}
 .scroll{flex:1;min-height:0;overflow:auto;margin-right:-8px;padding-right:8px}
+.g .scroll{overflow:visible;flex:none;margin:0;padding:0}.g .mxw{overflow-x:auto;overflow-y:visible;flex:none}
 .ctab{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--sunk);flex:none}
 .ctab button{border:0;background:none;border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;color:var(--mu);white-space:nowrap;transition:background-color .15s,color .15s,transform .12s var(--ease)}
 .ctab button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 6px -2px rgba(90,15,30,.3)}
@@ -122,7 +123,7 @@ select:focus,input:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(
 .hs span{font-size:11px;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 #ins2 .hn b{font-size:clamp(40px,4vw,60px)}#ins2 .hs{flex:1;min-height:0}#ins2 .hs div{padding:8px 11px;justify-content:center;gap:2px}#ins2 .hs span{display:none}#ins2 .hs b.sm{font-size:13.5px;-webkit-line-clamp:1}
-.g>.tone{height:150px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 14px;transition:transform .15s var(--ease),box-shadow .15s}
+.g>.tone{height:150px!important;text-align:left;font:inherit;color:inherit;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 14px;transition:transform .15s var(--ease),box-shadow .15s}
 @media(hover:hover){.g>.tone:hover{transform:translateY(-2px);box-shadow:0 18px 36px -20px rgba(90,15,30,.5)}}
 .tone .tl2{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;align-self:start}
 .tone .tl2 i{width:10px;height:10px;border-radius:50%}
@@ -179,7 +180,7 @@ canvas{cursor:default}
 .rkt .bdg{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--rn);color:#8a5d00;font-size:10.5px;font-weight:800;vertical-align:1px}
 .rkt tr.cut td{padding:6px 8px;background:var(--rx);color:var(--acc2);font-size:12px;font-weight:800;border-bottom:0}
 :root[data-theme=dark] .rkt tr.cut td{color:var(--acc)}
-.rkw{max-height:520px;overflow:auto;margin:0 -4px;padding:0 4px}
+.rkw{margin:0 -4px;padding:0 4px}
 .eg{display:flex;height:44px;border-radius:14px;overflow:hidden;gap:2px;margin-bottom:14px}
 .eg>button{border:0;color:#fff;font:800 13px/1.1 var(--sans);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden}
 .eg small{font-weight:600;opacity:.85}
@@ -196,7 +197,7 @@ canvas{cursor:default}
 @media(hover:hover){.mxg button.mxc:not(:disabled):hover{transform:scale(1.06);box-shadow:0 6px 14px -6px rgba(90,15,30,.6)}.mxg button.mxh:hover,.mxg button.mxr:hover{color:var(--acc);text-decoration:underline}}
 .mxg button.mxc:disabled{cursor:default}
 /* Lista de claves */
-.brief{display:flex;flex-direction:column;gap:8px}
+.brief{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
 .ins-c{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
 .ins-c .ix{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--sunk);color:var(--wine2);font-size:11.5px;font-weight:800}
 .ins-c.x .ix{background:var(--rx);color:var(--neg)}.ins-c.p .ix{background:var(--rp);color:var(--pos)}
@@ -534,9 +535,9 @@ a.pcard,div.pcard{display:flex;align-items:stretch;gap:9px;break-inside:avoid;bo
  </div></section>
 
  <section class="view" id="v-general"><div class="g">
-  <div class="card hero" style="grid-column:1/9" id="kp"></div>
-  <div class="card" style="grid-column:9/13"><div class="ch"><div><h3>Claves del período</h3><p>Lo más importante, explicado en una línea</p></div></div><div class="scroll"><div class="brief" id="ins"></div></div></div>
-  <div class="card" style="grid-column:1/13;height:440px"><div class="ch"><div><h3>Menciones por día</h3><p>Cada columna es un día: verde = positivas, amarillo = neutras, rojo = negativas. La línea negra une el total de cada día. Haga clic en un color para ver esas notas.</p></div></div><div class="cv"><canvas id="c-time"></canvas></div></div>
+  <div class="card hero" style="grid-column:1/13;min-height:300px" id="kp"></div>
+  <div class="card" style="grid-column:1/13"><div class="ch"><div><h3>Claves del período</h3><p>Lo más importante, explicado en una línea</p></div></div><div class="scroll"><div class="brief" id="ins"></div></div></div>
+  <div class="card" style="grid-column:1/13"><div class="ch"><div><h3>Menciones por día</h3><p>Cada columna es un día: verde = positivas, amarillo = neutras, rojo = negativas. La línea negra une el total de cada día. Haga clic en un color para ver esas notas.</p></div></div><div class="cv"><canvas id="c-time"></canvas></div></div>
   <h2 class="sh">¿Cuándo se habla de la Presidencia?<small>Útil para saber en qué momento conviene estar atentos a los medios</small></h2>
   <div class="card" style="grid-column:1/7"><div class="ch"><div><h3>Por franja del día</h3><p id="h-n"></p></div></div><div class="cv"><canvas id="x-hora"></canvas></div></div>
   <div class="card" style="grid-column:7/13"><div class="ch"><div><h3>Por día de la semana</h3><p id="d-n"></p></div></div><div class="cv"><canvas id="x-sem"></canvas></div></div>
@@ -550,13 +551,13 @@ a.pcard,div.pcard{display:flex;align-items:stretch;gap:9px;break-inside:avoid;bo
   <button class="card tone p" style="grid-column:1/5" id="tc-p" data-tone="Positiva"></button>
   <button class="card tone n" style="grid-column:5/9" id="tc-n" data-tone="Neutra"></button>
   <button class="card tone x" style="grid-column:9/13" id="tc-x" data-tone="Negativa"></button>
-  <div class="card" style="grid-column:1/13;height:400px"><div class="ch"><div><h3>¿Cómo nos ven según quién habla?</h3><p>Cada barra reparte las notas de un grupo en positivas, neutras y negativas. Compare cada grupo con la primera barra (todas las notas).</p></div></div><div class="cv"><canvas id="x-seg"></canvas></div><p class="how" id="seg-n"></p></div>
-  <div class="card" style="grid-column:1/13;height:400px"><div class="ch"><div><h3>Criterio de imagen día a día</h3><p>Cada columna es un día y suma 100%. Si el rojo crece, ese día hubo más notas negativas en proporción.</p></div></div><div class="cv"><canvas id="x-evol"></canvas></div></div>
+  <div class="card" style="grid-column:1/13"><div class="ch"><div><h3>¿Cómo nos ven según quién habla?</h3><p>Cada barra reparte las notas de un grupo en positivas, neutras y negativas. Compare cada grupo con la primera barra (todas las notas).</p></div></div><div class="cv"><canvas id="x-seg"></canvas></div><p class="how" id="seg-n"></p></div>
+  <div class="card" style="grid-column:1/13"><div class="ch"><div><h3>Criterio de imagen día a día</h3><p>Cada columna es un día y suma 100%. Si el rojo crece, ese día hubo más notas negativas en proporción.</p></div></div><div class="cv"><canvas id="x-evol"></canvas></div></div>
   <h2 class="sh">¿Dónde se concentra lo positivo y lo negativo?<small>Ordenado de lo más favorable (arriba) a lo menos favorable (abajo). Entre paréntesis, el número de notas. Haga clic en un color para ver esas notas.</small></h2>
-  <div class="card" style="grid-column:1/7;height:420px"><div class="ch"><div><h3>Por eje de gestión</h3></div></div><div class="cv"><canvas id="x-eje100"></canvas></div></div>
-  <div class="card" style="grid-column:7/13;height:420px"><div class="ch"><div><h3>Por tema</h3></div></div><div class="cv"><canvas id="x-etq100"></canvas></div></div>
-  <div class="card" style="grid-column:1/7;height:420px"><div class="ch"><div><h3>Por tipo de medio</h3><p>Web, televisión, radio e impresos</p></div></div><div class="cv"><canvas id="x-tipo100"></canvas></div></div>
-  <div class="card" style="grid-column:7/13;height:420px"><div class="ch"><div><h3>Por origen de posicionamiento</h3><p>Según cómo llegó la nota a los medios: actividad oficial, declaración de un ministro, Congreso, denuncia, redes sociales, etc.</p></div></div><div class="cv"><canvas id="x-ori100"></canvas></div></div>
+  <div class="card" style="grid-column:1/7"><div class="ch"><div><h3>Por eje de gestión</h3></div></div><div class="cv"><canvas id="x-eje100"></canvas></div></div>
+  <div class="card" style="grid-column:7/13"><div class="ch"><div><h3>Por tema</h3></div></div><div class="cv"><canvas id="x-etq100"></canvas></div></div>
+  <div class="card" style="grid-column:1/7"><div class="ch"><div><h3>Por tipo de medio</h3><p>Web, televisión, radio e impresos</p></div></div><div class="cv"><canvas id="x-tipo100"></canvas></div></div>
+  <div class="card" style="grid-column:7/13"><div class="ch"><div><h3>Por origen de posicionamiento</h3><p>Según cómo llegó la nota a los medios: actividad oficial, declaración de un ministro, Congreso, denuncia, redes sociales, etc.</p></div></div><div class="cv"><canvas id="x-ori100"></canvas></div></div>
   <div class="card" style="grid-column:1/7"><div class="ch"><div><h3>Focos de atención</h3><p>Temas con 5 o más notas</p></div></div><div class="ctab" style="align-self:flex-start;margin-bottom:10px"><button class="on" data-p="f1">Más negativas</button><button data-p="f2">% negativas</button><button data-p="f3">% positivas</button><button data-p="f4">Medios neutros</button></div>
    <div class="pane on" data-pane="f1"><div class="scroll"><div class="rk" id="r-negn"></div></div></div><div class="pane" data-pane="f2"><div class="scroll"><div class="rk" id="r-neg"></div></div></div><div class="pane" data-pane="f3"><div class="scroll"><div class="rk" id="r-pos"></div></div></div><div class="pane" data-pane="f4"><div class="scroll"><div class="rk" id="r-neu"></div></div></div></div>
   <div class="card" style="grid-column:7/13"><div class="ch"><div><h3>Palabras en los titulares</h3><p>Las que más se repiten</p></div></div><div class="ctab" style="align-self:flex-start;margin-bottom:10px"><button class="on" data-p="l1">Todas</button><button data-p="l2">Positivas</button><button data-p="l3">Negativas</button><button data-p="l4">Frases</button></div>
@@ -564,23 +565,29 @@ a.pcard,div.pcard{display:flex;align-items:stretch;gap:9px;break-inside:avoid;bo
  </div></section>
 
  <section class="view" id="v-medios"><div class="g">
-  <div class="card" style="grid-column:1/13;height:460px"><div class="ch"><div><h3>Medios con más menciones</h3><p>Cada barra se divide por criterio: verde positivas, amarillo neutras, rojo negativas</p></div></div><div class="cv"><canvas id="g-med"></canvas></div></div>
-  <div class="card" style="grid-column:1/8;grid-row:span 2"><div class="ch"><div><h3>Volumen y trato por medio</h3><p>Cada círculo es un medio (3 o más notas). Más a la derecha = más notas; más arriba = mayor proporción de positivas; círculo más grande = más ahorro publicitario. Las líneas punteadas marcan el promedio y dividen el gráfico en cuatro zonas.</p></div></div><div class="cv"><canvas id="x-bub"></canvas></div></div>
-  <div class="card" style="grid-column:8/13;grid-row:span 2"><div class="ch"><div><h3>Criterio por medio</h3><p>Del medio más favorable (arriba) al menos favorable</p></div></div><div class="cv"><canvas id="x-med100"></canvas></div></div>
-  <div class="card" style="grid-column:1/8;height:430px"><div class="ch"><div><h3>Qué ejes cubre cada medio</h3><p>Número de notas. Más oscuro = más notas. Haga clic en un número, en un eje o en un medio para ver esas notas.</p></div></div><div class="ctab" style="align-self:flex-start;margin-bottom:10px"><button class="on" data-p="m1">Por medio</button><button data-p="m2">Por tipo de medio</button></div><div class="pane on" data-pane="m1"><div id="x-m2" class="mxw"></div></div><div class="pane" data-pane="m2"><div id="x-m1" class="mxw"></div></div></div>
-  <div class="card" style="grid-column:8/13;height:430px"><div class="ch"><div><h3>Origen de las notas</h3><p>Cómo llegó cada nota a los medios, según la ficha</p></div></div><div class="cv"><canvas id="c-ori"></canvas></div></div>
+  <div class="card" style="grid-column:1/13"><div class="ch"><div><h3>Medios con más menciones</h3><p>Cada barra se divide por criterio: verde positivas, amarillo neutras, rojo negativas</p></div></div><div class="cv"><canvas id="g-med"></canvas></div></div>
+  <h2 class="sh">Los medios con más menciones por tipo<small>Cada barra se divide por criterio. Haga clic en una barra para ver esas notas.</small></h2>
+  <div class="card" style="grid-column:1/7"><div class="ch"><div><h3>Televisión</h3></div></div><div class="cv"><canvas id="tp-tv"></canvas></div></div>
+  <div class="card" style="grid-column:7/13"><div class="ch"><div><h3>Radio</h3></div></div><div class="cv"><canvas id="tp-ra"></canvas></div></div>
+  <div class="card" style="grid-column:1/7"><div class="ch"><div><h3>Diarios (impresos)</h3></div></div><div class="cv"><canvas id="tp-im"></canvas></div></div>
+  <div class="card" style="grid-column:7/13"><div class="ch"><div><h3>Web</h3></div></div><div class="cv"><canvas id="tp-we"></canvas></div></div>
+  <h2 class="sh">Volumen y trato<small>Cómo se compara cada medio</small></h2>
+  <div class="card" style="grid-column:1/8"><div class="ch"><div><h3>Volumen y trato por medio</h3><p>Cada círculo es un medio (3 o más notas). Más a la derecha = más notas; más arriba = mayor proporción de positivas; círculo más grande = más ahorro publicitario. Las líneas punteadas marcan el promedio y dividen el gráfico en cuatro zonas.</p></div></div><div class="cv"><canvas id="x-bub"></canvas></div></div>
+  <div class="card" style="grid-column:8/13"><div class="ch"><div><h3>Criterio por medio</h3><p>Del medio más favorable (arriba) al menos favorable</p></div></div><div class="cv"><canvas id="x-med100"></canvas></div></div>
+  <div class="card" style="grid-column:1/8"><div class="ch"><div><h3>Qué ejes cubre cada medio</h3><p>Número de notas. Más oscuro = más notas. Haga clic en un número, en un eje o en un medio para ver esas notas.</p></div></div><div class="ctab" style="align-self:flex-start;margin-bottom:10px"><button class="on" data-p="m1">Por medio</button><button data-p="m2">Por tipo de medio</button></div><div class="pane on" data-pane="m1"><div id="x-m2" class="mxw"></div></div><div class="pane" data-pane="m2"><div id="x-m1" class="mxw"></div></div></div>
+  <div class="card" style="grid-column:8/13"><div class="ch"><div><h3>Origen de las notas</h3><p>Cómo llegó cada nota a los medios, según la ficha</p></div></div><div class="cv"><canvas id="c-ori"></canvas></div></div>
   <div class="card" style="grid-column:1/13;height:auto"><div class="ch"><div><h3>¿Quiénes concentran la cobertura?</h3><p>Responde dos preguntas: ¿la cobertura depende de pocos medios o está repartida? y ¿cuánto pesan los medios del Estado frente a los privados? Haga clic en cualquier fila o barra para ver esas notas.</p></div></div><div id="conc"></div></div>
  </div></section>
 
 <section class="view" id="v-mapa"><div class="g">
-  <div class="card mapc" style="grid-column:1/6;grid-row:span 2"><button class="btn mz" id="mz" onclick="sel=null;draw()">Ver todo el Perú</button><svg id="map" viewBox="-3 -4 386 560" role="img" aria-label="Mapa de menciones por región"></svg><div class="mlg"><span>Sin menciones</span><i class="m0"></i><i class="mg"></i><span id="lg1">1</span></div><div class="chips" id="chips"></div></div>
+  <div class="card mapc" style="grid-column:1/6"><button class="btn mz" id="mz" onclick="sel=null;draw()">Ver todo el Perú</button><svg id="map" viewBox="-3 -4 386 560" role="img" aria-label="Mapa de menciones por región"></svg><div class="mlg"><span>Sin menciones</span><i class="m0"></i><i class="mg"></i><span id="lg1">1</span></div><div class="chips" id="chips"></div></div>
   <div class="card" id="panel" style="grid-column:6/13"></div>
   <div class="card" style="grid-column:6/13"><div class="ch"><div><h3>Regiones sin menciones</h3><p>Sin ninguna nota en el período seleccionado</p></div></div><div class="scroll"><div class="rg2" id="r-reg"></div></div></div>
  </div></section>
 
  <section class="view" id="v-ahorro"><div class="g">
-  <div class="card hero vhero" style="grid-column:1/5"><div class="hl"><p class="ht">Ahorro publicitario <em>estimado</em></p><div class="hn"><b id="a-tot">US$ 0</b></div><p id="a-sub"></p><p class="fine">Suma del costo registrado de las menciones positivas del período.</p></div></div>
-  <div class="card" style="grid-column:5/9"><div class="ch"><div><h3>Por tipo de medio</h3><p>Ahorro de las notas positivas</p></div></div><div class="cv"><canvas id="a-tipo"></canvas></div></div>
+  <div class="card hero vhero" style="grid-column:1/5"><div class="hl"><p class="ht">Ahorro publicitario <em>estimado</em></p><div class="hn"><b id="a-tot">US$ 0</b></div><p id="a-sub"></p><p class="fine">Suma del costo registrado de las notas positivas cuyo origen es "Actividad oficial / declaración presidencial".</p></div></div>
+  <div class="card" style="grid-column:5/9"><div class="ch"><div><h3>Por tipo de medio</h3><p>Notas positivas de actividad oficial / declaración presidencial</p></div></div><div class="cv"><canvas id="a-tipo"></canvas></div></div>
   <div class="card" style="grid-column:9/13"><div class="ch"><div><h3>Promedio por nota positiva</h3><p>Mín. 2 notas con costo; entre paréntesis, cuántas</p></div></div><div class="cv"><canvas id="x-ahn"></canvas></div></div>
   <div class="card" style="grid-column:1/5"><div class="ch"><h3>Por medio</h3></div><div class="cv"><canvas id="x-amed"></canvas></div></div>
   <div class="card" style="grid-column:5/9"><div class="ch"><h3>Por eje de gestión</h3></div><div class="cv"><canvas id="a-eje"></canvas></div></div>
@@ -665,7 +672,7 @@ function msList(id){const w=$('#ms-'+id.slice(1)),sel=$(id),q=w.querySelector('i
 function msSet(id,arr){SEL[id]=new Set(arr);msLabel(id);if($('#ms-'+id.slice(1)).classList.contains('open'))msList(id)}
 document.addEventListener('click',()=>document.querySelectorAll('.ms.open').forEach(x=>x.classList.remove('open')));
 function fill(id,a,l){const s=$(id),v=s.value;s.innerHTML=(l?'<option value="">'+l+'</option>':'')+a.map(x=>'<option value="'+esc(x[0])+'">'+esc(x[1])+'</option>').join('');if([...s.options].some(o=>o.value===v))s.value=v;if(MSIDS.includes(id))msBuild(id)}
-const EST=r=>true;
+const EST=r=>r.est==='Validada';
 function setEst(v){runT();if(tab!=='tabla')draw()}
 
 function resetT(){['q','fh','rd','rh'].forEach(i=>$('#'+i).value='');['f-etq','f-tono','f-tipo','f-eje','f-reg','f-ori','f-med'].forEach(i=>{$('#'+i).value='';msSet('#'+i,[])});mode_('hoy')}
@@ -739,7 +746,7 @@ let h=pdHead('Monitoreo de medios · Listado'+(o.ton?' · '+TONL[o.ton]:''),L,'n
 const key=r=>o.ord==='ton'?(r.sinT?'Sin tono':r.t+'s'):(r.medio||'Sin medio');let last=null;
 L.forEach(r=>{if(o.ord!=='rec'){const k=key(r);if(k!==last){last=k;const g=L.filter(x=>key(x)===k);h+='<div class="pgh">'+esc(k)+'<span>'+g.length+' notas</span></div>'}}h+=pcard(r,o)});
 $('#plist').className='pr-only'+(o.cols===2?' pcol2':'');$('#plist').innerHTML=h}
-function buildPrep(L,B){B=B||L;const n=L.length||1,c=k=>L.filter(r=>r.t===k).length,ah=L.filter(r=>r.t==='Positiva').reduce((a,r)=>a+r.val,0);
+function buildPrep(L,B){B=B||L;const n=L.length||1,c=k=>L.filter(r=>r.t===k).length,ah=L.filter(AHOK).reduce((a,r)=>a+r.val,0);
 const bl=(t,e,col)=>{const m=Math.max(1,...e.map(x=>x[1]));return'<div class="pbl2"><div class="pgh">'+t+'</div>'+e.map(x=>'<div class="pb"><span>'+esc(x[0])+'</span><i style="width:'+Math.round(x[1]/m*46)+'%;background:'+(col||INK)+'"></i><em>'+x[1]+'</em></div>').join('')+'</div>'};
 const W=palabras(L,true).slice(0,18),F=frases(L,true).slice(0,6),o={res:false,len:0,tip:false,col:poOpts().col};
 const rel=(a,k)=>a.filter(r=>r.t===k).sort((x,y)=>(y.tm||0)-(x.tm||0)),NG=rel(L,'Negativa').slice(0,8),PS=rel(L,'Positiva').slice(0,6);
@@ -748,7 +755,7 @@ $('#prep').innerHTML=pdHead('Monitoreo de medios · Resumen ejecutivo',L)+tones4
 (W.length?'<div class="pgh">De qué se habla en los titulares</div><div class="pwd">'+W.map(o=>'<span style="color:'+(o.t>.15?'#15803d':o.t<-.15?'#b91c1c':'#334155')+'"><b>'+esc(o.w)+'</b> '+o.n+'</span>').join('')+'</div>'+(F.length?'<div style="font-size:10px;color:#4b5563;margin-top:5px">Frases frecuentes: '+F.map(f=>esc(f[0])+' ('+f[1]+')').join(' · ')+'</div>':''):'')+
 (NG.length?'<div class="pgh">Notas negativas más relevantes<span>más recientes</span></div>'+NG.map(r=>pcard(r,o)).join(''):'')+
 (PS.length?'<div class="pgh">Notas positivas más relevantes<span>más recientes</span></div>'+PS.map(r=>pcard(r,o)).join(''):'')+
-'<div class="pnt">Ahorro publicitario estimado (solo positivas): '+money(ah,0)+'. Para ver las '+L.length.toLocaleString('es-PE')+' notas, imprime "Listado de notas".</div>'}
+'<div class="pnt">Ahorro publicitario estimado (positivas de actividad oficial / declaración presidencial): '+money(ah,0)+'. Para ver las '+L.length.toLocaleString('es-PE')+' notas, imprime "Listado de notas".</div>'}
 /* RESUMEN WHATSAPP + ACORTADOR (del modelo) */
     function getEmojiTono(tono) {
         const t = (tono || '').toLowerCase();
@@ -1153,8 +1160,7 @@ K('03','Medio que más habla',md[0]?md[0][0]:'–',md[0]?md[0][1]+' menciones ·
 K('04','Tema dominante',et?et[0]:'–',et?et[1]+' menciones · '+pc(et[1]):'Sin etiquetas asignadas')+
 K('05','Tema con más negativas',riskN?riskN[0]:'Sin notas negativas',riskN?riskN[2]+' negativas · '+Math.round(riskN[2]/riskN[1]*100)+'% de sus '+riskN[1]+' notas':'No hay notas negativas en el período',riskN?'x':'')+
 K('06','Mayor proporción negativa',risk?risk[0]:'Sin focos',risk?Math.round(risk[2]/risk[1]*100)+'% negativas ('+risk[2]+' de '+risk[1]+')':'Ningún tema con 5 o más notas tiene negativas',risk?'x':'')+
-K('07',tr[0],tr[1],tr[2])+
-K('08','Cobertura territorial',nr+' de '+REG.length+' regiones',(REG.length-nr)+' sin ninguna mención')}
+K('07','Cobertura territorial',nr+' de '+REG.length+' regiones',(REG.length-nr)+' sin ninguna mención')}
 
 /* ===== IMAGEN ===== */
 function vImagen(A){$('#ins2').innerHTML=imgIns(A);evol(A);
@@ -1212,7 +1218,8 @@ $$('#panel [data-r]').forEach(e=>e.onclick=()=>{sel=e.dataset.r;draw()})}
 /* etiqueta visible solo si cabe dentro del segmento */
 const segOK=(c,txt)=>{const el=c.chart.getDatasetMeta(c.datasetIndex).data[c.dataIndex];if(!el)return false;const p=el.getProps(['x','y','base','width','height'],true),hz=c.chart.options.indexAxis==='y',len=hz?Math.abs(p.x-p.base):Math.abs(p.y-p.base),th=hz?p.height:p.width,w=String(txt).length*6.4+6;return hz?(len>=w&&th>=10):(len>=15&&th>=w)};
 /* ===== Ajustes del diseño bento (sobrescriben las versiones anteriores) ===== */
-const FITQ=matchMedia('(min-width:1100px)');function FIT(){return FITQ.matches}
+const FITQ=matchMedia('(min-width:1100px)');function FIT(){return false}
+const AHOK=r=>r.t==='Positiva'&&r.val>0&&/ACTIVIDAD OFICIAL|DECLARACION PRESIDENCIAL/.test(norm(r.ori));
 const cardOf=el=>el.closest('.card');
 const roomH=(el,extra)=>Math.max(80,((cardOf(el)||{}).clientHeight||320)-(extra||64));
 const roomW=el=>((cardOf(el)||{}).clientWidth||320);
@@ -1263,7 +1270,7 @@ const mn=grp(A,r=>r.medio,60).map(([k,c])=>({l:k,n:c,neu:A.filter(r=>r.medio===k
 $('#r-neu').innerHTML=rankHTML(mn.map(x=>({...x,p:x.neu/mxn})),T.Neutra,r=>r.neu+' <small>de '+r.n+' ('+Math.round(r.neu/r.n*100)+'%)</small>');
 bars('x-pal',palabras(A,true).slice(0,14).map(o=>[o.w,o.n]));bars('x-frase',frases(A,true).slice(0,14));
 bars('x-wpos',palabras(A.filter(r=>r.t==='Positiva'),true).slice(0,14).map(o=>[o.w,o.n]),C.pos);bars('x-wneg',palabras(A.filter(r=>r.t==='Negativa'),true).slice(0,14).map(o=>[o.w,o.n]),C.neg);drW('x-pal');drW('x-frase');drW('x-wpos','Positiva');drW('x-wneg','Negativa')}
-function evol(A){const d=days(A);emptyC('x-evol',d.length);
+function evol(A){const d=days(A);emptyC('x-evol',d.length);fitH('x-evol',340);
 mk('x-evol',{type:'bar',data:{labels:d.map(dl),datasets:Object.keys(T).map((k,i)=>({label:k,data:d.map(t=>{const q=A.filter(r=>r.ts===t);return q.length?q.filter(r=>r.t===k).length/q.length*100:0}),backgroundColor:T[k],borderWidth:0,maxBarThickness:34,barPercentage:.78,categoryPercentage:.9,borderRadius:i===2?{topLeft:8,topRight:8}:i===0?{bottomLeft:8,bottomRight:8}:0,borderSkipped:false}))},options:{...O,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',align:'end',labels:{font:{size:11}}},datalabels:DL({color:'#fff',anchor:'center',align:'center',offset:0,display:c=>c.dataset.data[c.dataIndex]>0&&segOK(c,Math.round(c.dataset.data[c.dataIndex])+'%'),formatter:v=>Math.round(v)+'%',font:{family:MONO,weight:'800',size:10.5}}),tooltip:{callbacks:{label:c=>{const q=A.filter(r=>r.ts===d[c.dataIndex]);return' '+c.dataset.label+': '+q.filter(r=>r.t===c.dataset.label).length+' de '+q.length+' ('+Math.round(c.parsed.y)+'%)'}}}},scales:{x:{stacked:true,grid:{display:false},border:{display:false},ticks:{font:{size:10.5},maxRotation:0}},y:{stacked:true,max:100,border:{display:false},grid:{color:C.line},ticks:{callback:v=>v+'%',stepSize:50,font:{size:10.5}}}}}})}
 
 /* Medios */
@@ -1306,7 +1313,7 @@ $('#kp').innerHTML='<div class="hk"><div class="hl"><span class="eb">'+esc(per[0
 '<div class="hs"><div><small>Regiones con menciones</small><b>'+nrg+' de '+REG.length+'</b><span>'+(REG.length-nrg)+' sin ninguna nota</span></div><div><small>Medios distintos</small><b>'+md2.size+'</b><span>Top 5: '+pc(top5)+'% del total</span></div><div><small>Promedio diario</small><b>'+(d.length?Math.round(n/d.length):0)+'</b><span>'+(pd?'Pico: '+dl(pd[0])+' ('+pd[1]+')':'&nbsp;')+'</span></div><div><small>Tema dominante</small><b class="sm">'+esc(et?et[0]:'–')+'</b><span>'+(et?et[1]+' menciones':'&nbsp;')+'</span></div></div></div>';
 $('#ins').innerHTML=insights(A);
 const tl=d.map(t=>A.filter(r=>r.ts===t).length),tk=['Positiva','Neutra','Negativa'];emptyC('c-time',d.length);
-const mxT=Math.max(0,...tl),many=d.length>16;
+const mxT=Math.max(0,...tl),many=d.length>16;fitH('c-time',380);
 mk('c-time',{type:'bar',data:{labels:d.map(dl),datasets:[...tk.map((k,i)=>({label:k,data:d.map(t=>A.filter(r=>r.ts===t&&r.t===k).length),backgroundColor:T[k],borderRadius:i===2?{topLeft:6,topRight:6}:i===0?{bottomLeft:6,bottomRight:6}:0,borderSkipped:false,stack:'a',maxBarThickness:34,barPercentage:.72,categoryPercentage:.9,order:2,datalabels:{display:c=>c.dataset.data[c.dataIndex]>0&&segOK(c,c.dataset.data[c.dataIndex]),color:'#fff',anchor:'center',align:'center',font:{family:MONO,size:10.5,weight:'800'}}})),
 {type:'line',label:'Total del día',data:tl,borderColor:C.ink,backgroundColor:C.card,borderWidth:2,pointRadius:3.5,pointBorderWidth:2,pointHoverRadius:5,tension:.3,order:1,datalabels:{display:c=>!many||c.dataIndex%2===0||tl[c.dataIndex]===mxT,align:'top',anchor:'end',offset:6,clip:false,color:C.ink,backgroundColor:C.card,borderRadius:6,padding:{top:2,bottom:1,left:4,right:4},font:{family:MONO,size:11,weight:'800'}}}]},
 options:{...O,layout:{padding:{top:28,right:8}},interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',align:'end',labels:{font:{size:11.5,weight:'600'}}},tooltip:{filter:i=>i.dataset.type!=='line',callbacks:{footer:i=>'Total del día: '+tl[i[0].dataIndex]}}},scales:{x:{stacked:true,grid:{display:false},border:{display:false},ticks:{font:{size:11},maxRotation:0,autoSkip:true,autoSkipPadding:10}},y:{stacked:true,beginAtZero:true,grace:'14%',border:{display:false},grid:{color:C.line},ticks:{precision:0,font:{size:11},maxTicksLimit:6}}}}});
@@ -1319,7 +1326,7 @@ const mn=grp(A,r=>r.medio,60).map(([k,c])=>({l:k,n:c,neu:A.filter(r=>r.medio===k
 $('#r-neu').innerHTML=rankHTML(mn.map(x=>({...x,p:x.neu/mxn})),T.Neutra,r=>r.neu+' <small>de '+r.n+' ('+Math.round(r.neu/r.n*100)+'%)</small>');
 bars('x-pal',palabras(A,true).slice(0,14).map(o=>[o.w,o.n]));bars('x-frase',frases(A,true).slice(0,14));
 bars('x-wpos',palabras(A.filter(r=>r.t==='Positiva'),true).slice(0,14).map(o=>[o.w,o.n]),C.pos);bars('x-wneg',palabras(A.filter(r=>r.t==='Negativa'),true).slice(0,14).map(o=>[o.w,o.n]),C.neg);drW('x-pal');drW('x-frase');drW('x-wpos','Positiva');drW('x-wneg','Negativa')}
-function vMedios(A){medStack(A);bubble(A);pct100('x-med100',A,r=>r.medio,16);bars('c-ori',grp(A,r=>r.ori,8));
+function vMedios(A){medStack(A);topsTipo(A);bubble(A);pct100('x-med100',A,r=>r.medio,16);bars('c-ori',grp(A,r=>r.ori,8));
 matrix('x-m2',A,r=>r.eje,r=>r.medio,8,6);matrix('x-m1',A,r=>r.eje,r=>r.tipo,8,5);conc(A);drB('c-ori','Origen',r=>r.ori);
 DRILL['x-bub']=i=>{const k=CH['x-bub'].data.datasets[0].data[i].k;return{t:'Medio: '+k,f:r=>r.medio===k}};}
 
@@ -1340,7 +1347,7 @@ function drList(){const q=norm(DR.q);return DR.L.filter(r=>(!DR.ton||r.t===DR.to
 function drawDrill(){const c=k=>DR.L.filter(r=>r.t===k).length,cl={Positiva:'var(--pos)',Neutra:'var(--neu)',Negativa:'var(--neg)'};
 $('#dr-k').textContent=DR.L.length+' notas · período '+$('#dc').textContent.split(' · ')[0];
 $('#dr-s').innerHTML='<button data-t="" class="'+(DR.ton?'':'on')+'">Todas '+DR.L.length+'</button>'+TK.map(k=>'<button data-t="'+k+'" class="'+(DR.ton===k?'on':'')+'"><i style="background:'+cl[k]+'"></i>'+k+'s '+c(k)+'</button>').join('');
-const L=drList();PL=L;$('#dr-l').innerHTML=L.slice(0,300).map((r,i)=>{const k=r.t==='Positiva'?'p':r.t==='Negativa'?'x':'n';return'<div class="dri '+k+'"><b>'+esc(r.tit)+'</b>'+(r.link?'<button class="bl" onclick="openV(\'p\','+i+')">Ver nota</button>':'')+'<small>'+esc(r.medio)+(r.tipo?' · '+esc(r.tipo):'')+' · '+esc(r.fecha)+' '+esc(r.hr)+'</small></div>'}).join('')||'<p class="mu" style="text-align:center;padding:30px 0">No hay notas con este filtro.</p>'}
+const L=drList();PL=L;$('#dr-l').innerHTML=L.map((r,i)=>{const k=r.t==='Positiva'?'p':r.t==='Negativa'?'x':'n';return'<div class="dri '+k+'"><b>'+esc(r.tit)+'</b>'+(r.link?'<button class="bl" onclick="openV(\'p\','+i+')">Ver nota</button>':'')+'<small>'+esc(r.medio)+(r.tipo?' · '+esc(r.tipo):'')+' · '+esc(r.fecha)+' '+esc(r.hr)+'</small></div>'}).join('')||'<p class="mu" style="text-align:center;padding:30px 0">No hay notas con este filtro.</p>'}
 $('#dr-s').onclick=e=>{const b=e.target.closest('[data-t]');if(b){DR.ton=b.dataset.t;drawDrill()}};
 $('#dr-q').oninput=e=>{DR.q=e.target.value;drawDrill()};
 $('#dr').onclick=e=>{if(e.target.id==='dr')closeDrill()};
@@ -1349,8 +1356,8 @@ $('#dr-x').onclick=()=>{const k=CUR;CUR=drList();excel();CUR=k};
 $('#dr-n').onclick=()=>{const L=drList();closeDrill();DSEL=new Set(L);DSEL.t=DR.t+(DR.ton?' · '+DR.ton+'s':'')+' ('+L.length+')';mode='sel';$$('#seg [data-m]').forEach(b=>b.classList.remove('on'));$('#rb').classList.remove('on');$('.tab[data-t=tabla]').click();runT()};
 document.addEventListener('click',e=>{const t=e.target.closest('.g>.tone');if(t){const k=t.dataset.tone;openDrill('Notas '+k.toLowerCase()+'s',MD().filter(r=>r.t===k));return}
 const w=e.target.closest('.rk .rw');if(!w)return;const box=w.closest('.rk');const l=w.querySelector('span').getAttribute('title');const cfg={'r-negn':['Tema',r=>r.etq,'Negativa'],'r-neg':['Tema',r=>r.etq,'Negativa'],'r-pos':['Tema',r=>r.etq,'Positiva'],'r-neu':['Medio',r=>r.medio,'Neutra']}[box.id];if(!cfg)return;openDrill(cfg[0]+': '+l+' · '+cfg[2]+'s',MD().filter(r=>cfg[1](r)===l&&r.t===cfg[2]))});
-function vValor(A){const P=A.filter(r=>r.t==='Positiva'&&r.val>0),tot=P.reduce((s,r)=>s+r.val,0),f=v=>money(v),g=(fn,n)=>grp(P,fn,n,r=>r.val),pv=r=>r.t==='Positiva'&&r.val>0;
-$('#a-tot').textContent=money(tot,0);$('#a-sub').textContent=P.length?P.length.toLocaleString('es-PE')+' notas positivas con costo registrado · promedio de '+money(tot/P.length,0)+' por nota':'Aún no hay notas positivas con costo registrado en el período.';
+function vValor(A){const P=A.filter(AHOK),tot=P.reduce((s,r)=>s+r.val,0),f=v=>money(v),g=(fn,n)=>grp(P,fn,n,r=>r.val),pv=AHOK;
+$('#a-tot').textContent=money(tot,0);$('#a-sub').textContent=P.length?P.length.toLocaleString('es-PE')+' notas positivas de actividad oficial con costo · promedio de '+money(tot/P.length,0)+' por nota':'Aún no hay notas positivas de actividad oficial con costo registrado en el período.';
 bars('a-tipo',g(r=>r.tipo||'Otros',8),C.bar,f);bars('x-amed',g(r=>r.medio,10),C.bar,f);bars('a-eje',g(r=>r.eje||'Sin eje asignado',10),C.bar,f);bars('x-aet',g(r=>r.etq||'Sin tema',10),C.bar,f);
 drB('a-tipo','Positivas en',r=>r.tipo||'Otros',pv);drB('x-amed','Positivas en',r=>r.medio,pv);drB('a-eje','Positivas del eje',r=>r.eje||'Sin eje asignado',pv);drB('x-aet','Positivas del tema',r=>r.etq||'Sin tema',pv);
 const ap=grp(A,r=>r.medio,80).map(([k])=>{const q=A.filter(r=>r.medio===k&&pv(r));return[k,q.length?Math.round(q.reduce((a,r)=>a+r.val,0)/q.length):0,q.length]}).filter(x=>x[2]>=2).sort((a,b)=>b[1]-a[1]).slice(0,10);
@@ -1387,7 +1394,7 @@ else if(b.dataset.c==='all')openDrill('Todas las notas',A);
 else if(b.dataset.m)openDrill('Medio: '+b.dataset.m,A.filter(r=>r.medio===b.dataset.m))});
 
 /* Burbujas con zonas y promedios */
-function bubble(A){const bm=grp(A,r=>r.medio,14).map(([k,c])=>{const s=A.filter(r=>r.medio===k);return{k,n:c,y:Math.round(s.filter(r=>r.t==='Positiva').length/c*100),v:s.reduce((a,r)=>a+(r.t==='Positiva'?r.val:0),0)}}).filter(o=>o.n>=3),mv=Math.max(1,...bm.map(o=>o.v));
+function bubble(A){const bm=grp(A,r=>r.medio,14).map(([k,c])=>{const s=A.filter(r=>r.medio===k);return{k,n:c,y:Math.round(s.filter(r=>r.t==='Positiva').length/c*100),v:s.reduce((a,r)=>a+(AHOK(r)?r.val:0),0)}}).filter(o=>o.n>=3),mv=Math.max(1,...bm.map(o=>o.v));
 fitH('x-bub',480);emptyC('x-bub',bm.length,'Hace falta al menos un medio con 3 notas');if(!bm.length){mk('x-bub',{type:'bubble',data:{datasets:[]},options:O});return}
 const xs=bm.map(o=>o.n),ys=bm.map(o=>o.y),xr=Math.max(...xs)-Math.min(...xs)||10,yr=Math.max(...ys)-Math.min(...ys)||10,ax=xs.reduce((a,b)=>a+b,0)/xs.length,ay=Math.round(A.filter(r=>r.t==='Positiva').length/Math.max(1,A.length)*100);
 const GRID='rgba(110,40,55,.16)';
@@ -1412,6 +1419,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('.mxg button');if
 if(i!=null&&j!=null){const r=M.rs[i],c=M.cs[j];openDrill(r+' · '+c,A.filter(x=>M.rf(x)===r&&M.cf(x)===c))}
 else if(i!=null){const r=M.rs[i];openDrill('Eje: '+r,A.filter(x=>M.rf(x)===r))}
 else{const c=M.cs[j];openDrill(c,A.filter(x=>M.cf(x)===c))}});
+
+/* Tops de medios por tipo */
+function topsTipo(A){[['tp-tv',/TELEVIS/],['tp-ra',/RADIO/],['tp-im',/IMPRES|PRENSA|DIARIO/],['tp-we',/WEB|DIGITAL/]].forEach(([id,re])=>{const S=A.filter(r=>re.test(norm(r.tipo)));const L=grp(S,r=>r.medio,10).map(([m])=>tri(m,S.filter(r=>r.medio===m),r=>r.medio===m&&re.test(norm(r.tipo))));stackH(id,L,{empty:'Sin notas de este tipo en el período'})})}
 
 let HMM='n',HMA=[];
 function heatmap(A){HMA=A;const FJ=[['Madrugada','0–6 h',0,6],['Mañana','6–12 h',6,12],['Tarde','12–18 h',12,18],['Noche','18–24 h',18,24]],DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
